@@ -6,5 +6,5 @@ Pour cela, nous allons utiliser une **visualisation ensembliste des formations**
 ### TODO 
 #### pour Jeudi 6 Avril
 - [ ] explorer D3.js
-- [ ] ajouter la documentation (mockups Figmas) au projet
+- [x] ajouter la documentation (mockups Figmas) au projet
 - [ ] envoyer un mail à orientation.ch pour les données
