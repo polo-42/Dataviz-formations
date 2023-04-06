@@ -5,6 +5,10 @@ Pour cela, nous allons utiliser une **visualisation ensembliste des formations**
 
 ### TODO 
 #### pour Jeudi 6 Avril
-- [ ] explorer D3.js
+- [x] explorer D3.js
 - [x] ajouter la documentation (mockups Figmas) au projet
-- [ ] envoyer un mail à orientation.ch pour les données
+- [x] envoyer un mail à orientation.ch pour les données
+#### pour Vendredi 21 Avril
+- [x] récolter les données du site web et les labelliser
+- [ ] créer la base de données et y insérer les données
+- [ ] faire une première version de l'application
