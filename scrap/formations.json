@@ -1,0 +1,1189 @@
+{
+    "data": [
+        {
+            "title": "Applied Information and Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Lucerne (LU)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Systèmes d'information",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Artificial Intelligence",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Università della Svizzera italiana (USI)",
+                "city": "Lugano (TI)"
+            },
+            "domains": [
+                "Intelligence artificielle"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Artificial Intelligence & Machine Learning",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Rotkreuz (ZG)"
+            },
+            "domains": [
+                "Intelligence artificielle"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Artificial Intelligence / Intelligence artificielle",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "UniDistance Suisse",
+                "city": "A distance"
+            },
+            "domains": [
+                "Intelligence artificielle"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Artificial Intelligence in Medicine / Künstliche Intelligenz in der Medizin, Spezialisierter Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Berne (BE)"
+            },
+            "domains": [
+                "Intelligence artificielle",
+                "Informatique pour la médecine"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Bi-disciplinaire en sciences",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève (GE)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Bioinformatics / Bioinformatik, Nur-Nebenfach",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich 57 (ZH)"
+            },
+            "domains": [
+                "Bioinformatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Bioinformatics and computational biology / bioinformatique et biologie computationnelle, Joint Master ",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Fribourg (FR) - Berne (BE)"
+            },
+            "domains": [
+                "Bioinformatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Bioinformatik, Nur-Nebenfach",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich 57 (ZH)"
+            },
+            "domains": [
+                "Bioinformatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Communication Systems / Systèmes de communication",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computational and Data Science",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Graubünden FHGR",
+                "city": "Coire (GR)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Computational Biology and Bioinformatics, Spezialisierter Joint Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Bâle (BS) - Zurich (ZH)"
+            },
+            "domains": [
+                "Bioinformatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computational Linguistics and Language Technology",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich 57 (ZH)"
+            },
+            "domains": [
+                "Informatique pour la linguistique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computational Social Sciences",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Luzern UNILU",
+                "city": "Lucerne 2 (LU)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computer Science",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität St. Gallen HSG",
+                "city": "St-Gall (SG)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computer Science",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Basel UNIBAS",
+                "city": "Bâle (BS)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computer Science",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität St. Gallen HSG",
+                "city": "St-Gall (SG)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "Berne (BE)"
+        },
+        {
+            "title": "Computer Science / Informatik",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Berne (BE)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Computer Science / Informatik",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Basel UNIBAS",
+                "city": "Bâle (BS)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Computer Science / Informatik",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Computer Science / Informatik",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computer Science / Informatique",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computer Science / Informatique, Joint Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Fribourg (FR) - Neuchâtel (NE) - Berne (BE)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Computerlinguistik und Sprachtechnologie",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich 57 (ZH)"
+            },
+            "domains": [
+                "Informatique pour la linguistique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Data Science",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Data Science",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
+                "city": "Winterthur (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Data Science",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Windisch (AG)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Data Science / Science des données",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Neuchâtel (UNINE)",
+                "city": "Neuchâtel (NE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Data Science and Artificial Intelligence",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Südschweiz SUPSI",
+                "city": "Viganello (TI)"
+            },
+            "domains": [
+                "Intelligence artificielle",
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Data Science, Spezialisierter Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Data Science, Spezialisierter Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Basel UNIBAS",
+                "city": "Bâle (BS)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Digital Engineering",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Horw (LU)"
+            },
+            "domains": [
+                "Ingéniérie informatique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Digital Humanities",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Basel UNIBAS",
+                "city": "Bâle (BS)"
+            },
+            "domains": [
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Digital Humanities / Humanités digitales, Master spécialisé",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Digital Humanities / Humanités numériques",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Lausanne (UNIL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Digital Humanities, Nur-Nebenfach",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Berne (BE)"
+            },
+            "domains": [
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Digital Linguistics / Digitale Linguistik, Nur-Nebenfach",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Informatique pour la linguistique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Digital Neuroscience / Neurosciences digitales, Master spécialisé",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Fribourg (UNIFR)",
+                "city": "Fribourg (FR)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Informatique pour la médecine"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Horw (LU)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
+                "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Haute école spécialisée bernoise (HESB)",
+                "city": "Bienne (BE) - Berthoud (BE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "français - allemand - anglais"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Windisch (AG)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
+                "city": "Zurich (ZH) - Winterthur (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Südschweiz SUPSI",
+                "city": "Viganello (TI)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "italien"
+        },
+        {
+            "title": "Engineering, Profil Computer Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "OST - Ostschweizer Fachhochschule",
+                "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Ingéniérie informatique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "OST - Ostschweizer Fachhochschule",
+                "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Südschweiz SUPSI",
+                "city": "Viganello (TI)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "italien"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
+                "city": "Zurich (ZH) - Winterthur (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Windisch (AG)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Haute école spécialisée bernoise (HESB)",
+                "city": "Bienne (BE) - Berthoud (BE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "français - allemand - anglais"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
+                "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Engineering, Profil Data Science",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Horw (LU)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Informatics",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Università della Svizzera italiana (USI)",
+                "city": "Lugano (TI)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Informatics / Scienze informatiche",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Università della Svizzera italiana (USI)",
+                "city": "Lugano (TI)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Informatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Rotkreuz (ZG)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Informatik ",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
+                "city": "Zurich (ZH) - Winterthur (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Informatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Windisch (AG)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Informatik ",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "OST - Ostschweizer Fachhochschule",
+                "city": "Rapperswil SG (SG) - St-Gall 1 (SG)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Informatik",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Informatik",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Informatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fernfachhochschule Schweiz FFHS",
+                "city": "A distance"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Information & Cyber Security",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Rotkreuz (ZG)"
+            },
+            "domains": [
+                "Systèmes d'information",
+                "Sécurité numérique"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Information Systems and Digital Innovation / Systèmes d'information et innovation numérique",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Lausanne (UNIL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Systèmes d'information"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Informatique",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Informatique",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Haute école spécialisée bernoise (HESB)",
+                "city": "Bienne (BE) - Berne (BE)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français - allemand"
+        },
+        {
+            "title": "Informatique",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Fribourg (UNIFR)",
+                "city": "Fribourg (FR)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français - allemand"
+        },
+        {
+            "title": "Informatique et systèmes de communication",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
+                "city": "Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Delémont (JU)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français - allemand"
+        },
+        {
+            "title": "Informatique pour les sciences humaines",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève 4 (GE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Informatique pour les sciences humaines",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève 4 (GE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Informatique pour les sciences humaines (ISH)",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Lausanne (UNIL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Informatique pour les sciences humaines (ISH)",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Lausanne (UNIL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Informatique pour les sciences humaines"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Informatique, majeure en Cyber Security, Joint Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD) - Zurich (ZH)"
+            },
+            "domains": [
+                "Sécurité numérique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Ingegneria informatica",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Südschweiz SUPSI",
+                "city": "Viganello (TI)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "italien"
+        },
+        {
+            "title": "International IT Management",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Hochschule Luzern HSLU",
+                "city": "Rotkreuz (ZG)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Law in Legal Issues, Crime and Security of Information Technologies / Droit, criminalité et sécurité des technologies de l'information",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Lausanne (UNIL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Systèmes d'information",
+                "Sécurité numérique"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Life Sciences, Studienrichtung Medizininformatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Muttenz (BL)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Mathématiques ou informatique, enseignement pour le degré secondaire II",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Mathématiques"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Mathématiques, informatique et sciences numériques",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève (GE) - Carouge GE (GE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Mathématiques"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Mathématiques, informatique et sciences numériques",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève (GE) - Carouge GE (GE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Mathématiques"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Medical Informatics ",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Nordwestschweiz FHNW",
+                "city": "Muttenz (BL)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Medizininformatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Haute école spécialisée bernoise (HESB)",
+                "city": "Bienne 1 (BE)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Medizininformatik",
+            "degree": "Bachelor HES",
+            "location": {
+                "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
+                "city": "Winterthur (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "allemand"
+        },
+        {
+            "title": "Neural Systems and Computation, Joint Master, Spezialisierter Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Zurich 57 (ZH) - Zurich (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Neuroinformatik, Nur-Nebenfach",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Universität Zürich UZH",
+                "city": "Zurich 57 (ZH)"
+            },
+            "domains": [
+                "Informatique pour la médecine"
+            ],
+            "language": "allemand - anglais"
+        },
+        {
+            "title": "Robotics / Robotique",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Robotics, Systems and Control (Robotik), spezialisierter Master",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
+                "city": "Zurich (ZH)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Sciences informatiques",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Carouge GE (GE)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Sciences informatiques",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Carouge GE (GE)"
+            },
+            "domains": [
+                "Sciences informatiques"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Software and Data Engineering",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Università della Svizzera italiana (USI)",
+                "city": "Lugano (TI)"
+            },
+            "domains": [
+                "Sciences des données",
+                "Ingéniérie informatique"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Statistics and Data Science / Statistik und Data Science",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Universität Bern UNIBE",
+                "city": "Berne (BE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Sciences des données"
+            ],
+            "language": "anglais"
+        },
+        {
+            "title": "Systèmes de communication",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
+                "city": "Lausanne (VD)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Systèmes d'information et science des services",
+            "degree": "Bachelor HEU",
+            "location": {
+                "institution": "Centre Universitaire d'informatique (CUI)",
+                "city": "Carouge GE (GE)"
+            },
+            "domains": [
+                "Sciences informatiques",
+                "Systèmes d'information"
+            ],
+            "language": "français"
+        },
+        {
+            "title": "Systèmes et services numériques",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Centre Universitaire d'informatique (CUI)",
+                "city": "Carouge GE (GE)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "Traitement informatique multilingue",
+            "degree": "Master HEU",
+            "location": {
+                "institution": "Université de Genève (UNIGE)",
+                "city": "Genève (GE)"
+            },
+            "domains": [
+                "Autre"
+            ],
+            "language": "français - anglais"
+        },
+        {
+            "title": "User Experience Design & Data Visualization",
+            "degree": "Master HES",
+            "location": {
+                "institution": "Fachhochschule Graubünden FHGR",
+                "city": "Coire (GR)"
+            },
+            "domains": [
+                "Sciences des données"
+            ],
+            "language": "allemand - anglais"
+        }
+    ]
+}
