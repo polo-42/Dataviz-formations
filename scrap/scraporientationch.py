@@ -1,7 +1,7 @@
 import re, json
 from bs4 import BeautifulSoup
 
-with open("formations.html","r") as filer:
+with open("./scrap/formations.html","r") as filer:
     formations = BeautifulSoup(filer.read(), 'html.parser')
 
 # le scrapping de la page web
@@ -10,6 +10,7 @@ def getformations(formations, c='result'):
     formations = formations.find_all('div', class_=c)
     for _, formation in enumerate(formations) : 
         title = formation.find('a',class_='ajaxUpadteHrefIdx')
+        link = 'orientation.ch'+title['href']
         degree = formation.find('span', class_='disc')
         institution = formation.find('span', class_='ref')
         location = formation.find('dd')
@@ -22,7 +23,8 @@ def getformations(formations, c='result'):
                 "city": location.text.replace('\n','')
             },
             "domains": getlabel(title.text) if len(getlabel(title.text)) >= 1 else ["Autre"],
-            "language": lang.text.replace('\n','')
+            "language": lang.text.replace('\n',''),
+            "link": link
         })
     return formations_
 
