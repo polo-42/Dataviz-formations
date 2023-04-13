@@ -1,0 +1,15 @@
+@prefix : <http://unige.ch/ntic/formationch#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:Formation a rdfs:Class .
+:providedIn a rdfs:Property; rdfs:domain :Formation .
+:ofDegree a rdfs:Property; rdfs:domain :Formation .
+:link a rdfs:Property .
+:givenBy a rdfs:Property; rdfs:domain :Formation; rdfs:range :Institution .
+:ofTheDomain a rdfs:Property; rdfs:domain :Formation; rdfs:range :Domain .
+
+:Domain a rdfs:Class .
+
+:Institution a rdfs:Class .
+:isLocated a rdfs:Property .
