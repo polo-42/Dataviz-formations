@@ -12,15 +12,18 @@ def getformations(formations, c='result'):
         title = formation.find('a',class_='ajaxUpadteHrefIdx')
         link = 'orientation.ch'+title['href']
         degree = formation.find('span', class_='disc')
+        (degree, he) = degree.text.split(' ')
         institution = formation.find('span', class_='ref')
         location = formation.find('dd')
         lang = location.find_next('dd')
+        location = location.text.replace('\n','')
         formations_.append({
             "title": title.text,
-            "degree":  degree.text,
+            "degree":  degree,
+            "type": he,
             "location": {
                 "institution": institution.text,
-                "city": location.text.replace('\n','')
+                "city": location,
             },
             "domains": getlabel(title.text) if len(getlabel(title.text)) >= 1 else ["Autre"],
             "language": lang.text.replace('\n',''),
