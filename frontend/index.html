@@ -1,59 +1,196 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" style="height: 100%;margin:0;">
 <head>
   <meta charset="utf-8">
-  <title>DataFormation</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <title>DataViz Formation</title>
   <script src="https://d3js.org/d3.v4.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 </head>
-<body>
-  <nav class="p-3 mb-2 bg-dark text-white">
-    <h1 id="logo"> FindYourWay!</h1>
-  </nav>
 
-  <div id="dataviz" width="100%" height="100%">
+<body style="background-color: aliceblue;height: 100%;margin:0;">
 
-  </div>
-  
-  <script>
-    const load = async () => {
-        var data = []
-        var domains = await fetch('http://localhost:3000/domains').then(res => res.json());
-        domains.forEach(domain => {
-          data.push(domain);
-        });
-        
-        const height = window.innerHeight - 200;
-        const width = window.innerWidth;
-        
-        var svg = d3.select("#dataviz").append("svg").attr("width",width).attr("height",height);
+<style>
+  .node:hover{
+    stroke-width: 7px !important;
+    opacity: 1 !important;
+  }
+</style>
 
-        var pack = d3.pack()
-            .size([width, height])
-            .padding(10);
-  
+<div id="dataviz">
+  <h1 id="title"></h1>
+</div>
 
-        var circlepaking = pack.append("g")
-              .selectAll("circle")
-              .data(data) 
-              .enter()
-              .append("text")
-              .text(domain => domain.name)
-              .attr("x", () => Math.random()*width)
-              .attr("y", () => Math.random()*height)
-              .append("circle")
-              .attr("r", 50)
-              .attr("fill", "#FFFFFF")
-              
-              
-    };
-    load();
-    </script>
+<script>
+const loadDomains = async () => {
+    var data = []
+    var domains = await fetch('http://localhost:3000/domains').then(res => res.json());
+    domains.forEach(domain => {
+      data.push(domain);
+    });
     
+    var width = window.innerWidth -50, height = window.innerHeight;
 
-  <footer>
-    <div id="copyrightC"> copyright 2023 </div>
-  </footer>
+    // create a tooltip
+    var Tooltip = d3.select("#dataviz")
+      .append("div")
+      .style("opacity", 0)
+      .attr("class", "card")
+      .style("padding", "10px")
+      .style("position", "absolute");
+    
+    // Three function that change the tooltip when user hover / move / leave a cell
+    var mouseover = function(d) {
+      Tooltip
+        .style("opacity", 1)
+    }
+    var mousemove = function(d) {
+      Tooltip
+        .html('<div class="card-title font-weight-bold">' + d.name + '</div>' + '<p class="card-text">' + d.count + " formations</p>")
+        .style("left", (d3.mouse(this)[0]+40) + "px")
+        .style("top", (d3.mouse(this)[1]) + "px")
+    }
+    var mouseleave = function(d) {
+      Tooltip
+        .style("opacity", 0)
+    }
+
+    d3.select("#title").text("Domaines");
+
+
+    var svg = d3.select("#dataviz")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height);
+    
+    var nodes = svg.append("g")
+      .selectAll("circle")
+      .data(data)
+      .enter()
+      .append("circle")
+        .attr("class","node")
+        .attr("r",d => d.count*5)
+        .attr("cx", width / 2)
+        .attr("cy", height / 2 - 100)
+        .style("fill", "blue")
+        .style("fill-opacity", 0.8)
+        .attr("stroke", "black")
+        .style("stroke-width", 1)
+        .on("mouseover", mouseover) // What to do when hovered
+        .on("mousemove", mousemove)
+        .on("mouseleave", mouseleave)
+        .on("click", d => loadFormations(d.id));
+      
+    // Features of the forces applied to the nodes:
+    var simulation = d3.forceSimulation()
+        .force("center", d3.forceCenter().x(width / 2).y(height / 2)) // Attraction to the center of the svg area
+        .force("charge", d3.forceManyBody().strength(.1)) // Nodes are attracted one each other of value is > 0
+        .force("collide", d3.forceCollide().strength(.2).radius(function(d){ return (d.count*5)+10 }).iterations(1)) // Force that avoids circle overlapping
+
+    // Apply these forces to the nodes and update their positions.
+    // Once the force algorithm is happy with positions ('alpha' value is low enough), simulations will stop.
+    simulation
+        .nodes(data)
+        .on("tick", function(d){
+          nodes
+              .attr("cx", function(d){ return d.x; })
+              .attr("cy", function(d){ return d.y; })
+        });
+};
+
+const loadFormations = async (idFormation) => {
+  d3.selectAll("svg").remove();
+  d3.selectAll(".card").remove();
+
+  d3.select("#title").text("Formations");
+
+  var colors = {
+    "Master": "green",
+    "Bachelor": "red"
+  }
+
+  var data = []
+  var domains = await fetch(`http://localhost:3000/domains/${idFormation}/formations`).then(res => res.json());
+  domains.forEach(domain => {
+    data.push(domain);
+  });
+  
+  var width = window.innerWidth -50 , height = window.innerHeight -100;
+
+  // create a tooltip
+  var Tooltip = d3.select("#dataviz")
+      .append("div")
+      .style("opacity", 0)
+      .attr("class", "card")
+      .style("padding", "10px")
+      .style("position", "absolute");
+    
+  // Three function that change the tooltip when user hover / move / leave a cell
+  var mouseover = function(d) {
+    Tooltip
+      .style("opacity", 1)
+  }
+  var mousemove = function(d) {
+    Tooltip
+      .html(`
+          <div class="card-title font-weight-bold">${d.title}</div>
+          <p class="card-text">
+            Degré : ${d.degree}<br>
+            Langue d'enseignement : ${d.lang}<br>
+            <small>cliquez sur la formation pour en savoir plus</small>
+          </p>
+      `)
+      .style("left", (d3.mouse(this)[0]+40) + "px")
+      .style("top", (d3.mouse(this)[1]) + "px")
+  }
+  var mouseleave = function(d) {
+    Tooltip
+      .style("opacity", 0)
+  }
+
+  var svg = d3.select("#dataviz")
+      .append("svg")
+      .attr("width", width)
+      .attr("height", height);
+  
+  var nodes = svg.append("g")
+    .selectAll("circle")
+    .data(data)
+    .enter()
+    .append("circle")
+      .attr("class","node")
+      .attr("r",d => 60)
+      .attr("cx", width / 2)
+      .attr("cy", height / 2)
+      .style("fill", d => colors[d.degree])
+      .style("fill-opacity", 0.8)
+      .attr("stroke", "black")
+      .style("stroke-width", 1)
+      .on("mouseover", mouseover) // What to do when hovered
+      .on("mousemove", mousemove)
+      .on("mouseleave", mouseleave)
+      .on("click", function(d) {
+        window.open(`http://${d.link}`, "_blank");
+      });
+  
+  // Features of the forces applied to the nodes:
+  var simulation = d3.forceSimulation()
+      .force("center", d3.forceCenter().x(width / 2).y(height / 2)) // Attraction to the center of the svg area
+      .force("charge", d3.forceManyBody().strength(.1)) // Nodes are attracted one each other of value is > 0
+      .force("collide", d3.forceCollide().strength(.2).radius(function(d){ return (60)+10 }).iterations(1)) // Force that avoids circle overlapping
+
+  // Apply these forces to the nodes and update their positions.
+  // Once the force algorithm is happy with positions ('alpha' value is low enough), simulations will stop.
+  simulation
+      .nodes(data)
+      .on("tick", function(d){
+        nodes
+            .attr("cx", function(d){ return d.x; })
+            .attr("cy", function(d){ return d.y; })
+      });
+
+}
+
+loadDomains();
+</script>
 </body>
 </html>
