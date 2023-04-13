@@ -1,0 +1,23 @@
+{
+  "name": "dataviz",
+  "version": "1.0.0",
+  "description": "Project of data vizualisation in the context of swiss formations for informatics",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.unige.ch/Paul.Mulard/datavizformation-ntic"
+  },
+  "keywords": [
+    "data",
+    "formation",
+    "informatics"
+  ],
+  "author": "Paul Mulard && Bauch Saleh",
+  "license": "ISC",
+  "dependencies": {
+    "graphdb42": "^1.0.6"
+  }
+}

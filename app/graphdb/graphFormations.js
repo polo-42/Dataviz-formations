@@ -1,4 +1,4 @@
-const formations = require('./public/formations.json').data;
+const formations = require('./data/formations.json').data;
 const rdf = require('rdflib');
 
 const FCH = new rdf.Namespace('http://unige.ch/ntic/formationch#');
@@ -30,55 +30,54 @@ const domains = {
     "Mathématiques": FCH("Mathematiques"),
 };
 
-const initDB = () => {
-    const store = rdf.graph();
+const store = rdf.graph();
+    
+const FCHformation = (title, institution) => FCH(`${title.replace(/\s/g,'')}_${institution.replace(/\s/g,'')}`);
+const FCHinstitution = (institution) => FCH(institution.replace(/\s/g,''));
 
-    const FCHformation = (title, institution) => FCH(`${title.replace(/\s/g,'')}_${institution.replace(/\s/g,'')}`);
-    const FCHinstitution = (institution) => FCH(institution.replace(/\s/g,''));
+Object.keys(domains).forEach(dom => {
+    store.add(domains[dom],props.label,dom);
+});
 
-    Object.keys(domains).forEach(dom => {
-        store.add(domains[dom],props.label,dom);
+formations.forEach(data => {
+    const formation = FCHformation(data.title, data.location.institution);
+    const institution = FCHinstitution(data.location.institution);
+
+    store.add(formation,props.label,data.title);
+    store.add(formation,props.providedIn,data.language);
+    store.add(formation,props.ofDegree,data.degree);
+    store.add(formation,props.link,data.link);
+    store.add(formation,props.givenBy,institution);
+
+    store.add(institution,props.label,data.location.institution);
+    store.add(institution,props.isLocated,data.location.city);
+
+    data.domains.forEach(dom =>{
+        store.add(formation,props.inTheField,domains[dom]);
     });
+});
 
-    formations.forEach(data => {
-        const formation = FCHformation(data.title, data.location.institution);
-        const institution = FCHinstitution(data.location.institution);
 
-        store.add(formation,props.label,data.title);
-        store.add(formation,props.providedIn,data.language);
-        store.add(formation,props.ofDegree,data.degree);
-        store.add(formation,props.link,data.link);
-        store.add(formation,props.givenBy,institution);
-
-        store.add(institution,props.label,data.location.institution);
-        store.add(institution,props.isLocated,data.location.city);
-
-        data.domains.forEach(dom =>{
-            store.add(formation,props.inTheField,domains[dom]);
-        });
-    });
-
-    return store;
-}
-
-const getDomains = (db) => {
+const getDomains = () => {
     const result = Object();
-    const statements = db.match(null,props.inTheField,null);
+    const statements = store.match(null,props.inTheField,null);
     statements.forEach(statement => {
         const dom = statement.object;
         if (dom in result){
-            result[dom] += 1;
+            result[dom].count += 1;
         }
         else{
-            result[dom] = 1;
+            const newd = formatDomain(store, dom);
+            result[dom] = newd;
+            result[dom].count = 1;
         }
     });
-    return result;
+    return Object.keys(result).map(key => result[key]);
 }
 
 const formatDomain = (db, dom) => {
     const result = Object();
-    result.id = dom.value;
+    result.id = dom;
     const statements = db.match(dom, null, null);
     statements.forEach(statement => {
         switch (statement.predicate) {
@@ -90,14 +89,14 @@ const formatDomain = (db, dom) => {
     return result;
 }
 
-const getFormations = (db, dom) => {
+const getFormations = (domain) => {
     const result = [];
-    const statements = db.match(null, props.inTheField, dom);
+    const statements = store.match(null, props.inTheField, domain);
     statements.forEach(statement => {
         const formation = statement.subject;
         result.push(formation);
     });
-    return result;
+    return result.map(r => formatFormation(store, r));
 }
 
 const formatFormation = (db, form) => {
@@ -123,8 +122,8 @@ const formatFormation = (db, form) => {
     return result;
 }
 
-const db = initDB();
-const dom = getDomains(db);
-const form = getFormations(db, domains["Systèmes d'information"]);
-const sysInfo = formatDomain(db, domains["Systèmes d'information"]);
-const aform = formatFormation(db, form[0]);
+
+module.exports = {
+   getDomains: getDomains,
+   getFormations: getFormations,
+}
