@@ -18,6 +18,7 @@
   "author": "Paul Mulard && Bauch Saleh",
   "license": "ISC",
   "dependencies": {
+    "cors": "^2.8.5",
     "graphdb42": "^1.0.6"
   }
 }

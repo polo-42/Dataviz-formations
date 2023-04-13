@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require('cors');
 const graphdb = require("graphdb42");
 
 const app = express();
@@ -32,6 +33,8 @@ domains.getJson = (id = null) => {
     return JSON.stringify(deepcopy);
   }
 }
+
+app.use(cors());
 
 app.get("/domains", (_, res) => {
     res.send(domains.getJson());
