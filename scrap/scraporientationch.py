@@ -1,4 +1,4 @@
-import re, json
+import re, json, requests
 from bs4 import BeautifulSoup
 
 with open("./scrap/formations.html","r") as filer:
@@ -20,16 +20,24 @@ def getformations(formations, c='result'):
         formations_.append({
             "title": title.text,
             "degree":  degree,
+            "duration": getmoreinformations(link)['duration'],
             "type": he,
             "location": {
                 "institution": institution.text,
                 "city": location,
             },
-            "domains": getlabel(title.text) if len(getlabel(title.text)) >= 1 else ["Autre"],
             "language": lang.text.replace('\n',''),
             "link": link
         })
     return formations_
+
+def getmoreinformations(url):
+    formation = BeautifulSoup(requests.get(f'https://{url}').text, 'html.parser')
+    infos = formation.find('div',id='anchor6').find_next('div')
+    duration = infos.find('h4').find_next('h4').find_next('p')
+    return {
+        "duration": getcredits(duration.text)
+    }
 
 # la labélisation utilisant les noms de formation     
 def getlabel(name):
@@ -49,6 +57,70 @@ def getlabel(name):
 
 
     return [n for n, r in labels.items() if re.search(r, name)]
+
+def getcredits(durationraw):
+    motifs_semestre = ['semestre', 'semestres', 'semester', 'semesters', 'semestre', 'semestern', 'semestres','semestri']
+    motifs_annee = ['année', 'années', 'year', 'years', 'jahr', 'jahre', 'anno', 'anni']
+    nombres = {
+        'eins': 1,
+        'zwei': 2,
+        'drei': 3,
+        'vier': 4,
+        'fünf': 5,
+        'sechs': 6,
+        'sieben': 7,
+        'acht': 8,
+        'neun': 9,
+        'zehn': 10,
+        'uno': 1,
+        'due': 2,
+        'tre': 3,
+        'quattro': 4,
+        'cinque': 5,
+        'sei': 6,
+        'sette': 7,
+        'otto': 8,
+        'nove': 9,
+        'dieci': 10,
+         'un': 1,
+        'deux': 2,
+        'trois': 3,
+        'quatre': 4,
+        'cinq': 5,
+        'six': 6,
+        'sept': 7,
+        'huit': 8,
+        'neuf': 9,
+        'dix': 10
+    }
+
+    regex_semestre = r''+('|'.join(motifs_semestre))
+    regex_annee = r''+('|'.join(motifs_annee))
+    
+    duration = {
+        'y':[],
+        's':[]
+    }
+    wordlist = durationraw.split(' ')
+    for c, w in enumerate(wordlist):
+        if re.search(regex_annee, w, re.IGNORECASE):
+            if wordlist[c-1] in nombres:
+                duration['y'].append(nombres[wordlist[c-1]])
+            elif wordlist[c-1].isnumeric():
+                duration['y'].append(int(wordlist[c-1]))
+        elif re.search(regex_semestre, w, re.IGNORECASE):
+            if wordlist[c-1] in nombres:
+                duration['s'].append(nombres[wordlist[c-1]])
+            elif wordlist[c-1].isnumeric():
+                duration['s'].append(int(wordlist[c-1]))
+
+    if len(duration['s']) >= 1 :
+        return min(duration['s'])*30
+    elif len(duration['y']) >= 1 :
+        return min(duration['y'])*30*2
+    else : 
+        return None
+    
 
 f = {'data': getformations(formations)}
 with open('formations.json','w') as filew : 

@@ -180,6 +180,8 @@ const loadFormations = async (idFormation, theme) => {
           <p class="card-text">
             Degré : ${d.degree}<br>
             Langue d'enseignement : ${d.lang}<br>
+            Lieu de formation : ${d.location}<br>
+            Nombre de crédits ECTS : ${d.duration}<br>
             <small>cliquez sur la formation pour en savoir plus</small>
           </p>
       `)

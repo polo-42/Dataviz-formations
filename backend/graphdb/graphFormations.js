@@ -1,4 +1,4 @@
-const formations = require('./data/formations.json').data;
+const formations = require('./data/formations.json');
 const rdf = require('rdflib');
 
 const FCH = new rdf.Namespace('http://unige.ch/ntic/formationch#');
@@ -13,6 +13,7 @@ const props = {
     link: FCH('link'),
     isLocated: FCH('isLocated'),
     inTheField: FCH('inTheField'),
+    duration: FCH('duration'),
 }
 
 const domains = {
@@ -48,9 +49,11 @@ formations.forEach(data => {
     store.add(formation,props.ofDegree,data.degree);
     store.add(formation,props.link,data.link);
     store.add(formation,props.givenBy,institution);
+    store.add(formation,props.isLocated,data.location.city);
+    if (data.duration)
+        store.add(formation,props.duration,data.duration);
 
     store.add(institution,props.label,data.location.institution);
-    store.add(institution,props.isLocated,data.location.city);
 
     data.domains.forEach(dom =>{
         store.add(formation,props.inTheField,domains[dom]);
@@ -117,11 +120,16 @@ const formatFormation = (db, form) => {
             case props.label:
                 result.title = statement.object.value;
                 break;
+            case props.duration:
+                result.duration = statement.object.value;
+                break;
+            case props.isLocated:
+                result.location = statement.object.value;
+                break;
         }
     });
     return result;
 }
-
 
 module.exports = {
    getDomains: getDomains,
