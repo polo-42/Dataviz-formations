@@ -19,7 +19,7 @@ const displayLegend = (elements) => {
     });
 }
 
-let width = window.innerWidth, height = window.innerHeight;
+let width = window.innerWidth, height = window.innerHeight - 50;
 const posX = width / 2
 const posY = height / 2
 
@@ -111,16 +111,23 @@ const createCircles = (data, calculRadius, calculColor, onClick, formatName) => 
 }
 
 // Définitions des fonctions englobantes
-const loadDomains = async () => {
+const loadDomains = async (theme) => {
     var data = []
     var domains = await fetch('http://localhost:3000/domains').then(res => res.json());
     domains.forEach(domain => {
       data.push(domain);
     });
 
+    d3.select("body")
+      .style("background-color", theme.backgroundColor);
+    d3.select("nav")
+      .style("background-color", theme.navColor);
+    d3.select(".navbar-brand")
+      .style("color", theme.navTextColor);
+
     const legend = [{
         name: "Domains",
-        color: "#ffebcd"
+        color: theme.colorDomains
     }]
     
     displayLegend(legend);
@@ -135,30 +142,25 @@ const loadDomains = async () => {
     createCircles(
       data,
       (d) => d.count*5+10,
-      (_) => "#ffebcd",
-      (d) => loadFormations(d.id),
+      (_) => theme.colorDomains,
+      (d) => loadFormations(d.id, theme),
       (d) => d.name.substr(0, Math.min(d.count,d.name.length))
     );
 };
 
-const loadFormations = async (idFormation) => {
+const loadFormations = async (idFormation, theme) => {
   d3.selectAll("g").remove();
   d3.select("#legend-body").remove();
 
   const legend = [{
     name: "Master",
-    color: "#025959"
+    color: theme.colorMasters
   },{
     name: "Bachelor",
-    color: "green"
+    color: theme.colorBachelors
   }];
 
   displayLegend(legend);
-
-  var colors = {
-    "Master": "#025959",
-    "Bachelor": "green"
-  }
 
   var data = []
   var domains = await fetch(`http://localhost:3000/domains/${idFormation}/formations`).then(res => res.json());
@@ -185,6 +187,11 @@ const loadFormations = async (idFormation) => {
       .style("top", (d3.mouse(this)[1]) + "px")
   }
 
+  var colors = {
+    "Master": theme.colorMasters,
+    "Bachelor": theme.colorBachelors
+  }
+
   createCircles(
     data,
     (_) => radius,
@@ -195,4 +202,24 @@ const loadFormations = async (idFormation) => {
   
 }
 
-loadDomains();
+const themes = {
+  blue: {
+    colorDomains: "#bbe6f9",
+    colorBachelors: "#5DA7DB",
+    colorMasters: "#5837D0",
+    backgroundColor: "white",
+    navColor: "#e5f7ff",
+    navTextColor: "black"
+  },
+  mauve: {
+    colorDomains: "#D39CBD",
+    colorBachelors: "#995E7C",
+    colorMasters: "#683142",
+    backgroundColor: "white",
+    navColor: "#D39CBD",
+    navTextColor: "black"
+  }
+}
+
+const nameThemes = ['blue', 'mauve'];
+loadDomains(themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]]);
