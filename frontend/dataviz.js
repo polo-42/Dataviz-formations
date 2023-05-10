@@ -45,12 +45,10 @@ var mouseleave = function(d) {
     .style("opacity", 0)
 }
 
-var svg = d3.select("#dataviz")
-      .append("svg")
+var svg = d3.select("#circles")
       .attr("width", width)
       .attr("height", height)
       .attr("viewBox", `0 0 ${width} ${height}`);
-
 
 const createCircles = (data, calculRadius, calculColor, onClick, formatName) => {
     var nodes = svg
@@ -118,6 +116,11 @@ const loadDomains = async (theme) => {
       data.push(domain);
     });
 
+    d3.select("#circles")
+    .attr("hidden",null);
+    d3.select("#map")
+      .attr("hidden",true)
+
     d3.select("body")
       .style("background-color", theme.backgroundColor);
     d3.select("nav")
@@ -143,12 +146,53 @@ const loadDomains = async (theme) => {
       data,
       (d) => d.count*4+10,
       (_) => theme.colorDomains,
-      (d) => loadFormations(d.id, theme),
+      (d) => loadFormationsByDomain(d.id, theme),
       (d) => d.name.substr(0, Math.min(d.count,d.name.length))
     );
 };
 
-const loadFormations = async (idFormation, theme) => {
+const loadCantons = async (theme) => {
+  var data = []
+  var cantons = await fetch('http://localhost:3000/cantons').then(res => res.json());
+  cantons.forEach(canton => {
+    data.push(canton);
+  });
+
+  d3.select("#circles")
+    .attr("hidden",true);
+  d3.select("#map")
+    .attr("hidden",null)
+    .attr("transform", `scale(0.8) translate(0 -80)`);
+
+  d3.select("body")
+      .style("background-color", theme.backgroundColor);
+  d3.select("nav")
+    .style("background-color", theme.navColor);
+  d3.select(".navbar-brand")
+    .style("color", theme.navTextColor);
+  
+  const legend = [{
+        name: "Cantons avec des formations",
+        color: theme.colorCantons
+    },{
+        name: "Cantons sans formations",
+        color: theme.colorCantonsEmpty
+    }]
+    
+    displayLegend(legend);
+
+    d3.selectAll("path")
+      .attr("fill",theme.colorCantonsEmpty)
+      .attr("stroke","black");
+
+    data.forEach(canton => {
+      d3.select(`#${canton.name}`)
+        .attr("fill",theme.colorCantons)
+        .on("click", () => loadFormationsByCanton(canton.id,theme));
+    });
+}
+
+const loadFormations = async (formations, theme) => {
   d3.selectAll("g").remove();
   d3.select("#legend-body").remove();
 
@@ -162,17 +206,11 @@ const loadFormations = async (idFormation, theme) => {
 
   displayLegend(legend);
 
-  var data = []
-  var domains = await fetch(`http://localhost:3000/domains/${idFormation}/formations`).then(res => res.json());
-  domains.forEach(domain => {
-    data.push(domain);
-  });
-
   let radius = 60
-  if(data.length >= 8){
+  if(formations.length >= 8){
     radius = 45;
   }
-  if(data.length >= 15){
+  if(formations.length >= 15){
     radius = 30;
   }
 
@@ -198,13 +236,34 @@ const loadFormations = async (idFormation, theme) => {
   }
 
   createCircles(
-    data,
+    formations,
     (_) => radius,
     (d) => colors[d.degree],
     (d) => window.open(`http://${d.link}`, "_blank"),
     (d) => d.title.substr(0, Math.min(d.title.length,radius/5))
   );
-  
+}
+
+const loadFormationsByDomain = async (idDomain, theme) => {
+  var data = []
+  var formations = await fetch(`http://localhost:3000/domains/${idDomain}/formations`).then(res => res.json());
+  formations.forEach(domain => {
+    data.push(domain);
+  });
+
+  loadFormations(data, theme);
+}
+
+const loadFormationsByCanton = async (idCanton, theme) => {
+  var data = []
+  var formations = await fetch(`http://localhost:3000/cantons/${idCanton}/formations`).then(res => res.json());
+  formations.forEach(domain => {
+    data.push(domain);
+  });
+
+  d3.select("#map").attr("hidden",true);
+  d3.select("#circles").attr("hidden",null);
+  loadFormations(data, theme);
 }
 
 const themes = {
@@ -214,7 +273,9 @@ const themes = {
     colorMasters: "#5837D0",
     backgroundColor: "white",
     navColor: "#e5f7ff",
-    navTextColor: "black"
+    navTextColor: "black",
+    colorCantons: "#bbe6f9",
+    colorCantonsEmpty: "#D9D9D9"
   },
   mauve: {
     colorDomains: "#D39CBD",
@@ -222,9 +283,11 @@ const themes = {
     colorMasters: "#683142",
     backgroundColor: "white",
     navColor: "#D39CBD",
-    navTextColor: "black"
+    navTextColor: "black",
+    colorCantons: "#D39CBD",
+    colorCantonsEmpty: "#D9D9D9"
   }
 }
 
 const nameThemes = ['blue', 'mauve'];
-loadDomains(themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]]);
+loadCantons(themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]]);

@@ -1,0 +1,170 @@
+.map__image{
+    width: 40%;
+    float: left;
+    position: relative;
+}
+
+.map__image path{
+    fill: #270229;
+    stroke: #fff;
+    stroke-width: 0.8px;
+}
+
+.map__image path:hover{
+    fill:#39033d;
+    transition: fill 0.5s;
+}
+
+.map__description {
+    float: right;
+    padding-right: 3px;
+    padding-top: 20%;
+}
+
+/* pour le background */
+/* 
+body {
+  background: linear-gradient(to bottom, #4a0494, #280125),
+              radial-gradient(ellipse at center, #5f5a94, #12022c);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+*/
+body {
+  height: 100vh;
+  background-image: 
+    linear-gradient(to right, #0a0c3d 0%, #2f2c6d 16.6%, #553a9c 33.3%, #8641b7 50%, #b046c8 66.6%, #da58c8 83.3%, #f18d9f 100%),
+    linear-gradient(to right, #f18d9f 0%, #ffca6c 33.3%, #ffe567 66.6%, #ffe567 100%);
+  background-size: 100% 100%;
+  background-position: top center;
+}
+
+.card:hover {
+  box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
+}
+
+#cardGen{
+  background: linear-gradient(to bottom right, #673ab7, #280125);
+  border-bottom: solid 1px darkgrey;
+  color: #fff;
+  font-size: large;
+  font-weight: bold;
+}
+
+.card li:hover{
+  background-color:#edc7b7;
+  color: black;
+  font-weight: bold;
+
+}
+  .circle {
+    background-color: #007bff;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    margin: 10px auto;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    position: absolute;
+  }
+
+  #cercle-1 {
+    background-color: #3f0d3f;
+    margin-left: 100%;
+    transition: all 0.5s ease-in-out;
+  }
+  
+  #cercle-1:hover {
+    background-color: #874c87;
+    margin-left: 100%;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  #cercle-2 {
+    background-color: #3f0d3f;
+    margin-left: calc(100% + 50px);
+    transition: all 0.5s ease-in-out;
+  }
+
+  #cercle-2:hover {
+    background-color: #874c87;
+    margin-left: 100%;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
+  }
+
+
+  /* 
+  nav {
+    background: linear-gradient(to bottom right, #673ab7, #280125);
+    border-bottom: solid 1px darkgrey;
+    box-shadow: 0 0 5px 0 #fff;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+  }
+
+  nav a:hover {
+    text-shadow: 0 0 5px #fff;
+    border-bottom: solid 1px white;
+  }
+  
+*/ 
+ /*
+nav.navbar {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 1rem;
+}
+
+nav.navbar a.navbar-brand {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+nav.navbar a.navbar-brand:hover {
+  text-decoration: none;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+*/
+.navbar {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-bottom: none;
+  box-shadow: 0 0 5px 0 #fff;
+}
+
+.navbar-brand {
+  color: white;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+
+nav a:hover {
+  text-shadow: 0 0 5px #fff;
+  border-bottom: solid 1px white;
+}
+
+.navbar:hover {
+  box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
+}
+
+.gris-metal {
+  fill: #999999;
+  background-image: linear-gradient(45deg, #999999 25%, transparent 25%, transparent 50%, #999999 50%, #999999 75%, transparent 75%, transparent);
+  background-size: 10px 10px;
+}
