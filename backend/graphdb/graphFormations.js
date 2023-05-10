@@ -49,7 +49,7 @@ formations.forEach(data => {
     store.add(formation,props.ofDegree,data.degree);
     store.add(formation,props.link,data.link);
     store.add(formation,props.givenBy,institution);
-    store.add(formation,props.isLocated,data.location.city);
+    store.add(formation,props.isLocated,data.location.canton);
     if (data.duration)
         store.add(formation,props.duration,data.duration);
 
@@ -60,22 +60,23 @@ formations.forEach(data => {
     });
 });
 
-
-const getDomains = () => {
-    const result = Object();
-    const statements = store.match(null,props.inTheField,null);
-    statements.forEach(statement => {
-        const dom = statement.object;
-        if (dom in result){
-            result[dom].count += 1;
-        }
-        else{
-            const newd = formatDomain(store, dom);
-            result[dom] = newd;
-            result[dom].count = 1;
-        }
-    });
-    return Object.keys(result).map(key => result[key]);
+const getGroup = (predicate, formatFunction) => {
+    return () => {
+        const result = Object();
+        const statements = store.match(null,predicate,null);
+        statements.forEach(statement => {
+            const attribute = statement.object;
+            if (attribute in result){
+                result[attribute].count += 1;
+            }
+            else{
+                const newd = formatFunction(store, attribute);
+                result[attribute] = newd;
+                result[attribute].count = 1;
+            }
+        });
+        return Object.keys(result).map(key => result[key]);
+    }
 }
 
 const formatDomain = (db, dom) => {
@@ -92,15 +93,16 @@ const formatDomain = (db, dom) => {
     return result;
 }
 
-const getFormations = (domain) => {
-    const result = [];
-    const statements = store.match(null, props.inTheField, domain);
-    statements.forEach(statement => {
-        const formation = statement.subject;
-        result.push(formation);
-    });
-    return result.map(r => formatFormation(store, r));
+const getDomains = getGroup(props.inTheField, formatDomain);
+
+const formatCanton = (db, canton) => {
+    const result = Object();
+    result.id = canton;
+    result.name = canton.value;
+    return result;
 }
+
+const getCantons = getGroup(props.isLocated, formatCanton);
 
 const formatFormation = (db, form) => {
     const result = Object();
@@ -131,7 +133,24 @@ const formatFormation = (db, form) => {
     return result;
 }
 
+const getFormations = (predicate) => {
+    return (value) => {
+        const result = [];
+        const statements = store.match(null, predicate, value);
+        statements.forEach(statement => {
+            const formation = statement.subject;
+            result.push(formation);
+        });
+        return result.map(r => formatFormation(store, r));
+    }
+}
+
+const getFormationsByDomain = getFormations(props.inTheField);
+const getFormationsByCantons = getFormations(props.isLocated);
+
 module.exports = {
    getDomains: getDomains,
-   getFormations: getFormations,
+   getFormationsByDomain: getFormationsByDomain,
+   getCantons: getCantons,
+   getFormationsByCantons: getFormationsByCantons,
 }

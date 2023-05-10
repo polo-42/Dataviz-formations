@@ -6,7 +6,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Lucerne (LU)"
+      "city": "Lucerne",
+      "canton": "LU"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=50522",
@@ -22,7 +23,8 @@
     "type": "HEU",
     "location": {
       "institution": "Università della Svizzera italiana (USI)",
-      "city": "Lugano (TI)"
+      "city": "Lugano",
+      "canton": "TI"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=48350",
@@ -37,7 +39,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=66919",
@@ -53,7 +56,8 @@
     "type": "HEU",
     "location": {
       "institution": "UniDistance Suisse",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=60933",
@@ -68,7 +72,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72639",
@@ -84,7 +89,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32386",
@@ -99,7 +105,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich 57 (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=33068",
@@ -114,7 +121,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Fribourg (FR) - Berne (BE)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=33202",
@@ -130,7 +138,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich 57 (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32445",
@@ -145,7 +154,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32233",
@@ -160,7 +170,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Graubünden FHGR",
-      "city": "Coire (GR)"
+      "city": "Coire",
+      "canton": "GR"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71842",
@@ -176,7 +187,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Bâle (BS) - Zurich (ZH)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32704",
@@ -192,7 +204,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich 57 (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32649",
@@ -207,7 +220,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Luzern UNILU",
-      "city": "Lucerne 2 (LU)"
+      "city": "Lucerne",
+      "canton": "LU"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=63433",
@@ -222,7 +236,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71317",
@@ -237,7 +252,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71317",
@@ -252,7 +268,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71317",
@@ -267,7 +284,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32287",
@@ -282,7 +300,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32287",
@@ -297,7 +316,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32287",
@@ -312,7 +332,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "Berne (BE)",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=77253",
@@ -327,7 +348,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "Berne (BE)",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=77253",
@@ -342,7 +364,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität St. Gallen HSG",
-      "city": "St-Gall (SG)"
+      "city": "St-Gall",
+      "canton": "SG"
     },
     "language": "Berne (BE)",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=77253",
@@ -357,7 +380,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32248",
@@ -372,7 +396,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32248",
@@ -387,7 +412,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32248",
@@ -402,7 +428,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32248",
@@ -417,7 +444,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32145",
@@ -432,7 +460,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32145",
@@ -447,7 +476,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32145",
@@ -462,7 +492,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32145",
@@ -477,7 +508,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=31983",
@@ -492,7 +524,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=31983",
@@ -507,7 +540,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=31983",
@@ -522,7 +556,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=31983",
@@ -537,7 +572,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32264",
@@ -552,7 +588,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32264",
@@ -567,7 +604,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32264",
@@ -582,7 +620,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32264",
@@ -597,7 +636,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32232",
@@ -612,7 +652,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Fribourg (FR) - Neuchâtel (NE) - Berne (BE)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32850",
@@ -627,7 +668,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich 57 (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32648",
@@ -642,7 +684,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=47335",
@@ -657,7 +700,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=47335",
@@ -672,7 +716,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=47335",
@@ -687,7 +732,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Winterthur (ZH)"
+      "city": "Winterthur",
+      "canton": "ZH"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71654",
@@ -702,7 +748,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Winterthur (ZH)"
+      "city": "Winterthur",
+      "canton": "ZH"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71654",
@@ -717,7 +764,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Winterthur (ZH)"
+      "city": "Winterthur",
+      "canton": "ZH"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=71654",
@@ -732,7 +780,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=60544",
@@ -747,7 +796,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=60544",
@@ -762,7 +812,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=60544",
@@ -777,7 +828,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Neuchâtel (UNINE)",
-      "city": "Neuchâtel (NE)"
+      "city": "Neuchâtel",
+      "canton": "NE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75638",
@@ -792,7 +844,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=69502",
@@ -808,7 +861,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=69126",
@@ -823,7 +877,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=69126",
@@ -838,7 +893,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74915",
@@ -853,7 +909,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74915",
@@ -868,7 +925,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=68783",
@@ -883,7 +941,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Basel UNIBAS",
-      "city": "Bâle (BS)"
+      "city": "Bâle",
+      "canton": "BS"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=61112",
@@ -898,7 +957,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=39963",
@@ -913,7 +973,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=47822",
@@ -928,7 +989,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73506",
@@ -943,7 +1005,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=61632",
@@ -958,7 +1021,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Fribourg (UNIFR)",
-      "city": "Fribourg (FR)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74645",
@@ -973,7 +1037,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -989,7 +1054,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1005,7 +1071,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1021,7 +1088,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1037,7 +1105,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1053,7 +1122,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1069,7 +1139,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74397",
@@ -1085,7 +1156,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1101,7 +1173,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1117,7 +1190,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1133,7 +1207,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1149,7 +1224,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1165,7 +1241,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1181,7 +1258,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75076",
@@ -1197,7 +1275,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1213,7 +1292,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1229,7 +1309,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1245,7 +1326,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1261,7 +1343,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1277,7 +1360,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1293,7 +1377,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73870",
@@ -1309,7 +1394,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1325,7 +1411,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1341,7 +1428,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1357,7 +1445,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1373,7 +1462,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1389,7 +1479,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1405,7 +1496,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73134",
@@ -1421,7 +1513,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1437,7 +1530,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1453,7 +1547,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1469,7 +1564,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1485,7 +1581,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1501,7 +1598,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1517,7 +1615,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73932",
@@ -1533,7 +1632,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1549,7 +1649,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1565,7 +1666,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1581,7 +1683,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1597,7 +1700,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1613,7 +1717,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1629,7 +1734,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74060",
@@ -1645,7 +1751,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1661,7 +1768,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1677,7 +1785,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1693,7 +1802,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1709,7 +1819,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1725,7 +1836,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1741,7 +1853,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72001",
@@ -1757,7 +1870,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1773,7 +1887,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1789,7 +1904,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1805,7 +1921,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1821,7 +1938,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1837,7 +1955,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1853,7 +1972,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG) - Buchs SG (SG) - Zurich (ZH)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=72039",
@@ -1869,7 +1989,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1885,7 +2006,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1901,7 +2023,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1917,7 +2040,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1933,7 +2057,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1949,7 +2074,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1965,7 +2091,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74061",
@@ -1981,7 +2108,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -1997,7 +2125,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2013,7 +2142,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2029,7 +2159,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2045,7 +2176,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2061,7 +2193,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2077,7 +2210,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73933",
@@ -2093,7 +2227,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2109,7 +2244,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2125,7 +2261,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2141,7 +2278,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2157,7 +2295,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2173,7 +2312,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2189,7 +2329,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73137",
@@ -2205,7 +2346,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2221,7 +2363,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2237,7 +2380,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2253,7 +2397,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2269,7 +2414,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2285,7 +2431,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2301,7 +2448,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berthoud (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=73874",
@@ -2317,7 +2465,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2333,7 +2482,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2349,7 +2499,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2365,7 +2516,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2381,7 +2533,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2397,7 +2550,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2413,7 +2567,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Lausanne (VD) - Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75078",
@@ -2429,7 +2584,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2445,7 +2601,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2461,7 +2618,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2477,7 +2635,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2493,7 +2652,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2509,7 +2669,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2525,7 +2686,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Horw (LU)"
+      "city": "Horw",
+      "canton": "LU"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74396",
@@ -2541,7 +2703,8 @@
     "type": "HEU",
     "location": {
       "institution": "Università della Svizzera italiana (USI)",
-      "city": "Lugano (TI)"
+      "city": "Lugano",
+      "canton": "TI"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=33100",
@@ -2556,7 +2719,8 @@
     "type": "HEU",
     "location": {
       "institution": "Università della Svizzera italiana (USI)",
-      "city": "Lugano (TI)"
+      "city": "Lugano",
+      "canton": "TI"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32259",
@@ -2571,7 +2735,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=4116",
@@ -2586,7 +2751,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=4116",
@@ -2601,7 +2767,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=4116",
@@ -2616,7 +2783,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=4116",
@@ -2631,7 +2799,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=4116",
@@ -2646,7 +2815,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=13592",
@@ -2661,7 +2831,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Zurich (ZH) - Winterthur (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=13592",
@@ -2676,7 +2847,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15851",
@@ -2691,7 +2863,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15851",
@@ -2706,7 +2879,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15851",
@@ -2721,7 +2895,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15851",
@@ -2736,7 +2911,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Windisch (AG)"
+      "city": "Windisch",
+      "canton": "AG"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15851",
@@ -2751,7 +2927,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=23550",
@@ -2766,7 +2943,8 @@
     "type": "HES",
     "location": {
       "institution": "OST - Ostschweizer Fachhochschule",
-      "city": "Rapperswil SG (SG) - St-Gall 1 (SG)"
+      "city": "Rapperswil",
+      "canton": "SG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=23550",
@@ -2781,7 +2959,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32847",
@@ -2796,7 +2975,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32847",
@@ -2811,7 +2991,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32847",
@@ -2826,7 +3007,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32847",
@@ -2841,7 +3023,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32847",
@@ -2856,7 +3039,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32848",
@@ -2871,7 +3055,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32848",
@@ -2886,7 +3071,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32848",
@@ -2901,7 +3087,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32848",
@@ -2916,7 +3103,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32848",
@@ -2931,7 +3119,8 @@
     "type": "HES",
     "location": {
       "institution": "Fernfachhochschule Schweiz FFHS",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=44832",
@@ -2946,7 +3135,8 @@
     "type": "HES",
     "location": {
       "institution": "Fernfachhochschule Schweiz FFHS",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=44832",
@@ -2961,7 +3151,8 @@
     "type": "HES",
     "location": {
       "institution": "Fernfachhochschule Schweiz FFHS",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=44832",
@@ -2976,7 +3167,8 @@
     "type": "HES",
     "location": {
       "institution": "Fernfachhochschule Schweiz FFHS",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=44832",
@@ -2991,7 +3183,8 @@
     "type": "HES",
     "location": {
       "institution": "Fernfachhochschule Schweiz FFHS",
-      "city": "A distance"
+      "city": "A",
+      "canton": "distance"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=44832",
@@ -3006,7 +3199,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=59286",
@@ -3022,7 +3216,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32336",
@@ -3037,7 +3232,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32124",
@@ -3052,7 +3248,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32124",
@@ -3067,7 +3264,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32124",
@@ -3082,7 +3280,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berne (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15527",
@@ -3097,7 +3296,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berne (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15527",
@@ -3112,7 +3312,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne (BE) - Berne (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=15527",
@@ -3127,7 +3328,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Fribourg (UNIFR)",
-      "city": "Fribourg (FR)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32158",
@@ -3142,7 +3344,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Fribourg (UNIFR)",
-      "city": "Fribourg (FR)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32158",
@@ -3157,7 +3360,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Fribourg (UNIFR)",
-      "city": "Fribourg (FR)"
+      "city": "Fribourg",
+      "canton": "FR"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32158",
@@ -3172,7 +3376,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée de Suisse occidentale HES-SO",
-      "city": "Genève (GE) - Yverdon-les-Bains (VD) - Fribourg (FR) - Sion (VS) - Neuchâtel (NE) - Delémont (JU)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français - allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=69148",
@@ -3187,7 +3392,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève 4 (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32606",
@@ -3202,7 +3408,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève 4 (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32606",
@@ -3217,7 +3424,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève 4 (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32637",
@@ -3232,7 +3440,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève 4 (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32637",
@@ -3247,7 +3456,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32768",
@@ -3262,7 +3472,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32768",
@@ -3277,7 +3488,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32112",
@@ -3292,7 +3504,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32112",
@@ -3307,7 +3520,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD) - Zurich (ZH)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=63478",
@@ -3322,7 +3536,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Südschweiz SUPSI",
-      "city": "Viganello (TI)"
+      "city": "Viganello",
+      "canton": "TI"
     },
     "language": "italien",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=31370",
@@ -3337,7 +3552,8 @@
     "type": "HES",
     "location": {
       "institution": "Hochschule Luzern HSLU",
-      "city": "Rotkreuz (ZG)"
+      "city": "Rotkreuz",
+      "canton": "ZG"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=58956",
@@ -3352,7 +3568,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Lausanne (UNIL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32574",
@@ -3368,7 +3585,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Muttenz (BL)"
+      "city": "Muttenz",
+      "canton": "BL"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74376",
@@ -3384,7 +3602,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75216",
@@ -3400,7 +3619,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE) - Carouge GE (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32377",
@@ -3416,7 +3636,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE) - Carouge GE (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32377",
@@ -3432,7 +3653,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE) - Carouge GE (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32309",
@@ -3448,7 +3670,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE) - Carouge GE (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32309",
@@ -3464,7 +3687,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Nordwestschweiz FHNW",
-      "city": "Muttenz (BL)"
+      "city": "Muttenz",
+      "canton": "BL"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=61849",
@@ -3479,7 +3703,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne 1 (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=14290",
@@ -3494,7 +3719,8 @@
     "type": "HES",
     "location": {
       "institution": "Haute école spécialisée bernoise (HESB)",
-      "city": "Bienne 1 (BE)"
+      "city": "Bienne",
+      "canton": "BE"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=14290",
@@ -3509,7 +3735,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Winterthur (ZH)"
+      "city": "Winterthur",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=77382",
@@ -3524,7 +3751,8 @@
     "type": "HES",
     "location": {
       "institution": "Zürcher Hochschule für Angewandte Wissenschaften ZHAW",
-      "city": "Winterthur (ZH)"
+      "city": "Winterthur",
+      "canton": "ZH"
     },
     "language": "allemand",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=77382",
@@ -3539,7 +3767,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich 57 (ZH) - Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32862",
@@ -3554,7 +3783,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Zürich UZH",
-      "city": "Zurich 57 (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32446",
@@ -3569,7 +3799,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=50663",
@@ -3584,7 +3815,8 @@
     "type": "HEU",
     "location": {
       "institution": "Eidgenössische Technische Hochschule Zürich ETHZ",
-      "city": "Zurich (ZH)"
+      "city": "Zurich",
+      "canton": "ZH"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32939",
@@ -3600,7 +3832,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32358",
@@ -3615,7 +3848,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32358",
@@ -3630,7 +3864,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32326",
@@ -3645,7 +3880,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32326",
@@ -3660,7 +3896,8 @@
     "type": "HEU",
     "location": {
       "institution": "Università della Svizzera italiana (USI)",
-      "city": "Lugano (TI)"
+      "city": "Lugano",
+      "canton": "TI"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=48352",
@@ -3675,7 +3912,8 @@
     "type": "HEU",
     "location": {
       "institution": "Universität Bern UNIBE",
-      "city": "Berne (BE)"
+      "city": "Berne",
+      "canton": "BE"
     },
     "language": "anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32450",
@@ -3690,7 +3928,8 @@
     "type": "HEU",
     "location": {
       "institution": "Ecole polytechnique fédérale de Lausanne (EPFL)",
-      "city": "Lausanne (VD)"
+      "city": "Lausanne",
+      "canton": "VD"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32131",
@@ -3705,7 +3944,8 @@
     "type": "HEU",
     "location": {
       "institution": "Centre Universitaire d'informatique (CUI)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32475",
@@ -3720,7 +3960,8 @@
     "type": "HEU",
     "location": {
       "institution": "Centre Universitaire d'informatique (CUI)",
-      "city": "Carouge GE (GE)"
+      "city": "Carouge",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75055",
@@ -3736,7 +3977,8 @@
     "type": "HEU",
     "location": {
       "institution": "Université de Genève (UNIGE)",
-      "city": "Genève (GE)"
+      "city": "Genève",
+      "canton": "GE"
     },
     "language": "français - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=43845",
@@ -3751,7 +3993,8 @@
     "type": "HES",
     "location": {
       "institution": "Fachhochschule Graubünden FHGR",
-      "city": "Coire (GR)"
+      "city": "Coire",
+      "canton": "GR"
     },
     "language": "allemand - anglais",
     "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=74269",

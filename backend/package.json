@@ -19,6 +19,8 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
-    "graphdb42": "^1.0.11"
+    "express": "^4.18.2",
+    "graphdb42": "^1.1.1",
+    "rdflib": "^2.2.32"
   }
 }
