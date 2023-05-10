@@ -110,6 +110,9 @@ const createCircles = (data, calculRadius, calculColor, onClick, formatName) => 
 
 // Définitions des fonctions englobantes
 const loadDomains = async (theme) => {
+    d3.selectAll("g").remove();
+    d3.select("#legend-body").remove();
+
     var data = []
     var domains = await fetch('http://localhost:3000/domains').then(res => res.json());
     domains.forEach(domain => {
@@ -152,6 +155,9 @@ const loadDomains = async (theme) => {
 };
 
 const loadCantons = async (theme) => {
+  d3.selectAll("g").remove();
+  d3.select("#legend-body").remove();
+
   var data = []
   var cantons = await fetch('http://localhost:3000/cantons').then(res => res.json());
   cantons.forEach(canton => {
@@ -181,9 +187,12 @@ const loadCantons = async (theme) => {
     
     displayLegend(legend);
 
-    d3.selectAll("path")
+    cantonPath = d3.selectAll("path")
       .attr("fill",theme.colorCantonsEmpty)
-      .attr("stroke","black");
+      .attr("stroke","black")
+
+    cantonPath.append("text")
+      .style("font-family","monospace");  
 
     data.forEach(canton => {
       d3.select(`#${canton.name}`)
@@ -275,7 +284,8 @@ const themes = {
     navColor: "#e5f7ff",
     navTextColor: "black",
     colorCantons: "#bbe6f9",
-    colorCantonsEmpty: "#D9D9D9"
+    colorCantonsEmpty: "#D9D9D9",
+    colorBtn: "#5DA7DB"
   },
   mauve: {
     colorDomains: "#D39CBD",
@@ -285,9 +295,29 @@ const themes = {
     navColor: "#D39CBD",
     navTextColor: "black",
     colorCantons: "#D39CBD",
-    colorCantonsEmpty: "#D9D9D9"
+    colorCantonsEmpty: "#D9D9D9",
+    colorBtn: "#995E7C"
   }
 }
 
 const nameThemes = ['blue', 'mauve'];
-loadCantons(themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]]);
+
+const changeVisualization = (isCirclePacking = true) => {
+  const theme = themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]];
+  if (isCirclePacking){
+    d3.select("#changeViz")
+      .style("background-color",theme.colorBtn)
+      .on("click",() => changeVisualization(false));
+
+    return loadCantons(theme);
+  }
+  else{
+    d3.select("#changeViz")
+      .style("background-color",theme.colorBtn)
+      .on("click",() => changeVisualization(true));
+  }
+
+  return loadDomains(theme);
+}
+
+changeVisualization(false);
