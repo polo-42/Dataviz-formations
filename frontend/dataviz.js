@@ -171,7 +171,7 @@ const loadCantons = async (theme) => {
     .attr("transform", `scale(0.8) translate(0 -80)`);
 
   d3.select("body")
-      .style("background-color", theme.backgroundColor);
+    .style("background-color", theme.backgroundColor);
   d3.select("nav")
     .style("background-color", theme.navColor);
   d3.select(".navbar-brand")
@@ -197,7 +197,16 @@ const loadCantons = async (theme) => {
     data.forEach(canton => {
       d3.select(`#${canton.name}`)
         .attr("fill",theme.colorCantons)
-        .on("click", () => loadFormationsByCanton(canton.id,theme));
+        .on("click", () => loadFormationsByCanton(canton.id,theme))
+        .on("mouseover", () => {
+          d3.select('#legend-cantons')
+            .attr("hidden",null)
+            .html('<div class="card-title font-weight-bold">' + document.getElementById(`${canton.name}`).getAttribute("title") + '</div>' + '<p class="card-text">' + canton.count + " formations</p>");
+        })
+        .on("mouseleave", () => {
+          d3.select('#legend-cantons')
+            .attr("hidden",true);
+        });
     });
 }
 
