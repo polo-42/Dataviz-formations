@@ -104,7 +104,7 @@ const createCircles = (data, calculRadius, calculColor, onClick, formatName) => 
               .attr("cy", d => d.y);
 
           labels
-              .attr("dx", d => d.x - formatName(d).length*4.75)
+              .attr("dx", d => d.x - formatName(d).length*4.45)
               .attr("dy", d => d.y + 5);
         });
 
@@ -141,7 +141,7 @@ const loadDomains = async (theme) => {
     
     createCircles(
       data,
-      (d) => d.count*5+10,
+      (d) => d.count*4+10,
       (_) => theme.colorDomains,
       (d) => loadFormations(d.id, theme),
       (d) => d.name.substr(0, Math.min(d.count,d.name.length))
@@ -169,8 +169,11 @@ const loadFormations = async (idFormation, theme) => {
   });
 
   let radius = 60
-  if(data.length >= 15){
+  if(data.length >= 8){
     radius = 45;
+  }
+  if(data.length >= 15){
+    radius = 30;
   }
 
   mousemove = function(d) {
