@@ -6,7 +6,6 @@ def getdomains():
 
     result = []
     for formation in formations['data']:
-        print(formation)
         result.append({
             'title': formation['title'],
             'domains': formation['domains']
@@ -32,4 +31,19 @@ def mergeversion():
     with open('formations_v3.json', 'w') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-mergeversion()
+def formatlocation():
+    with open('formations_v3.json', 'r') as f:
+        formations_v3 = json.load(f)
+    
+    for formation in formations_v3:
+        location = formation["location"]["city"].split()
+        formation["location"]["city"] = location[0]
+        indexCanton = 1
+        if location[indexCanton].isnumeric():
+            indexCanton = 2
+        formation["location"]["canton"] = location[indexCanton].replace("(","").replace(")","")
+    
+    with open('formations_v4.json', 'w') as f:
+        json.dump(formations_v3, f, ensure_ascii=False, indent=2)
+
+formatlocation()
