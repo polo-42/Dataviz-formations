@@ -178,10 +178,10 @@ const loadCantons = async (theme) => {
     .style("color", theme.navTextColor);
   
   const legend = [{
-        name: "Cantons avec des formations",
+        name: "Cantons avec des formations renseignées",
         color: theme.colorCantons
     },{
-        name: "Cantons sans formations",
+        name: "Cantons sans formations renseignées",
         color: theme.colorCantonsEmpty
     }]
     
@@ -233,6 +233,9 @@ const loadFormations = async (formations, theme) => {
   }
 
   mousemove = function(d) {
+    const duration = d.duration;
+    if (duration === undefined)
+      duration = 'Inconnu';
     Tooltip
       .html(`
           <div class="card-title font-weight-bold">${d.title}</div>
@@ -240,7 +243,7 @@ const loadFormations = async (formations, theme) => {
             Degré : ${d.degree}<br>
             Langue d'enseignement : ${d.lang}<br>
             Lieu de formation : ${d.location}<br>
-            Nombre de crédits ECTS : ${d.duration}<br>
+            Nombre de crédits ECTS (approx.): ${duration}<br>
             <small>cliquez sur la formation pour en savoir plus</small>
           </p>
       `)
@@ -285,6 +288,17 @@ const loadFormationsByCanton = async (idCanton, theme) => {
 }
 
 const themes = {
+  default:{
+    colorDomains: "#b3ecff",
+    colorBachelors: "#E9F1FA",
+    colorMasters: "#b3ecff",
+    backgroundColor: "#FFFFFF",
+    navColor: "#b3ecff",
+    navTextColor: "black",
+    colorCantons: "#b3ecff",
+    colorCantonsEmpty: "#E9F1FA",
+    colorBtn: "#FFFFFF"
+  },
   blue: {
     colorDomains: "#bbe6f9",
     colorBachelors: "#5DA7DB",
@@ -312,7 +326,7 @@ const themes = {
 const nameThemes = ['blue', 'mauve'];
 
 const changeVisualization = (isCirclePacking = true) => {
-  const theme = themes[nameThemes[Math.floor(Math.random()*nameThemes.length)]];
+  const theme = themes.default;
   if (isCirclePacking){
     d3.select("#changeViz")
       .style("background-color",theme.colorBtn)
