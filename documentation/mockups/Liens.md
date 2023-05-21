@@ -1,4 +1,0 @@
-Les liens vers les mockups : 
-- Visualisation avec un arbre : https://www.figma.com/proto/xoX6oPwXQYxlsXLBH6gVF9/Projet-Ntic-M2?page-id=0%3A1&node-id=7-331&viewport=1173%2C429%2C0.55&scaling=min-zoom&starting-point-node-id=2%3A3&show-proto-sidebar=1
-- Visualisation avec la carte de la suisse : https://www.figma.com/proto/sOFdIjKmBaGtOPOWy4BbyR/Projet-Ntic?page-id=0%3A1&node-id=3-55&viewport=-88%2C770%2C1&scaling=min-zoom&starting-point-node-id=3%3A55
-- Visualisation avec des cercles imbriqués (ensembles) : https://www.figma.com/file/O7oUVH1JRpaLTrwM79A1Np/NTIC_prototype1?node-id=0%3A1&t=dZ4fFMWA2js1WYxn-1

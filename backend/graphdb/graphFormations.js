@@ -1,19 +1,26 @@
 const formations = require('./data/formations.json');
 const rdf = require('rdflib');
 
+// We create a rdf-graph of formations based on the data in the json file
+// Jpeg representation of the graph is in the folder
+
+
+// 1. SETUP THE GRAPH
+const store = rdf.graph();
+
 const FCH = new rdf.Namespace('http://unige.ch/ntic/formationch#');
 const RDF = new rdf.Namespace('http://www.w3.org/1999/02/22-rdf-syntax-ns#')
 const RDFS = new rdf.Namespace('http://www.w3.org/2000/01/rdf-schema#');
 
-const props = {
+const predicates = {
     label: RDFS('label'),
-    providedIn: FCH('providedIn'),
+    givenInLanguage: FCH('givenInLanguage'),
     ofDegree: FCH('ofDegree'),
     givenBy: FCH('givenBy'),
     link: FCH('link'),
-    isLocated: FCH('isLocated'),
-    inTheField: FCH('inTheField'),
-    duration: FCH('duration'),
+    inTheCantonOf: FCH('inTheCantonOf'),
+    inTheFieldOf: FCH('inTheFieldOf'),
+    durationInECTS: FCH('durationInECTS'),
 }
 
 const domains = {
@@ -30,37 +37,34 @@ const domains = {
     "Sécurité numérique": FCH("Securitenumerique"),
     "Mathématiques": FCH("Mathematiques"),
 };
-
-const store = rdf.graph();
+Object.keys(domains).forEach(dom => {
+    store.add(domains[dom],predicates.label,dom);
+});
     
 const FCHformation = (title, institution) => FCH(`${title.replace(/\s/g,'')}_${institution.replace(/\s/g,'')}`);
 const FCHinstitution = (institution) => FCH(institution.replace(/\s/g,''));
-
-Object.keys(domains).forEach(dom => {
-    store.add(domains[dom],props.label,dom);
-});
-
 formations.forEach(data => {
     const formation = FCHformation(data.title, data.location.institution);
     const institution = FCHinstitution(data.location.institution);
 
-    store.add(formation,props.label,data.title);
-    store.add(formation,props.providedIn,data.language);
-    store.add(formation,props.ofDegree,data.degree);
-    store.add(formation,props.link,data.link);
-    store.add(formation,props.givenBy,institution);
-    store.add(formation,props.isLocated,data.location.canton);
+    store.add(formation,predicates.label,data.title);
+    store.add(formation,predicates.givenInLanguage,data.language);
+    store.add(formation,predicates.ofDegree,data.degree);
+    store.add(formation,predicates.link,data.link);
+    store.add(formation,predicates.givenBy,institution);
+    store.add(formation,predicates.inTheCantonOf,data.location.canton);
     if (data.duration)
-        store.add(formation,props.duration,data.duration);
+        store.add(formation,predicates.durationInECTS,data.duration);
 
-    store.add(institution,props.label,data.location.institution);
+    store.add(institution,predicates.label,data.location.institution);
 
     data.domains.forEach(dom =>{
-        store.add(formation,props.inTheField,domains[dom]);
+        store.add(formation,predicates.inTheFieldOf,domains[dom]);
     });
 });
 
-const getGroup = (predicate, formatFunction) => {
+// 2. DEFINE QUERIES ON THE GRAPH
+const getGroups = (predicate, formatFunction) => {
     return () => {
         const result = Object();
         const statements = store.match(null,predicate,null);
@@ -85,7 +89,7 @@ const formatDomain = (db, dom) => {
     const statements = db.match(dom, null, null);
     statements.forEach(statement => {
         switch (statement.predicate) {
-            case props.label:
+            case predicates.label:
                 result.name = statement.object.value;
                 break;
         }
@@ -93,16 +97,16 @@ const formatDomain = (db, dom) => {
     return result;
 }
 
-const getDomains = getGroup(props.inTheField, formatDomain);
+const getDomains = getGroups(predicates.inTheFieldOf, formatDomain);
 
-const formatCanton = (db, canton) => {
+const formatCanton = (_, canton) => {
     const result = Object();
     result.id = canton;
     result.name = canton.value;
     return result;
 }
 
-const getCantons = getGroup(props.isLocated, formatCanton);
+const getCantons = getGroups(predicates.inTheCantonOf, formatCanton);
 
 const formatFormation = (db, form) => {
     const result = Object();
@@ -110,23 +114,23 @@ const formatFormation = (db, form) => {
     const statements = db.match(form, null, null);
     statements.forEach(statement => {
         switch (statement.predicate) {
-            case props.link:
+            case predicates.link:
                 result.link = statement.object.value;
                 break;
-            case props.ofDegree:
+            case predicates.ofDegree:
                 result.degree = statement.object.value;
                 break;
-            case props.providedIn:
+            case predicates.givenInLanguage:
                 result.lang = statement.object.value;
                 break;
-            case props.label:
+            case predicates.label:
                 result.title = statement.object.value;
                 break;
-            case props.duration:
-                result.duration = statement.object.value;
+            case predicates.durationInECTS:
+                result.creditsECTS = statement.object.value;
                 break;
-            case props.isLocated:
-                result.location = statement.object.value;
+            case predicates.inTheCantonOf:
+                result.canton = statement.object.value;
                 break;
         }
     });
@@ -145,9 +149,10 @@ const getFormations = (predicate) => {
     }
 }
 
-const getFormationsByDomain = getFormations(props.inTheField);
-const getFormationsByCantons = getFormations(props.isLocated);
+const getFormationsByDomain = getFormations(predicates.inTheFieldOf);
+const getFormationsByCantons = getFormations(predicates.inTheCantonOf);
 
+// 3. EXPORT API
 module.exports = {
    getDomains: getDomains,
    getFormationsByDomain: getFormationsByDomain,

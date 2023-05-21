@@ -233,7 +233,7 @@ const loadFormations = async (formations, theme) => {
   }
 
   mousemove = function(d) {
-    const duration = d.duration;
+    const duration = d.creditsECTS;
     if (duration === undefined)
       duration = 'Inconnu';
     Tooltip
@@ -242,7 +242,7 @@ const loadFormations = async (formations, theme) => {
           <p class="card-text">
             Degré : ${d.degree}<br>
             Langue d'enseignement : ${d.lang}<br>
-            Lieu de formation : ${d.location}<br>
+            Lieu de formation : ${d.canton}<br>
             Nombre de crédits ECTS (approx.): ${duration}<br>
             <small>cliquez sur la formation pour en savoir plus</small>
           </p>
