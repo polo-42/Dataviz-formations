@@ -60,7 +60,7 @@ const createCircles = (data, calculRadius, calculColor, onClick, formatName) => 
     
     var circles = nodes
       .append("circle")
-        .attr("class","node")
+        .attr("class","circle-dataviz")
         .attr("r",(d) => calculRadius(d))
         .attr("cx", posX)
         .attr("cy", posY)
@@ -126,10 +126,6 @@ const loadDomains = async (theme) => {
 
     d3.select("body")
       .style("background-color", theme.backgroundColor);
-    d3.select("nav")
-      .style("background-color", theme.navColor);
-    d3.select(".navbar-brand")
-      .style("color", theme.navTextColor);
 
     const legend = [{
         name: "Domains",
@@ -172,10 +168,6 @@ const loadCantons = async (theme) => {
 
   d3.select("body")
     .style("background-color", theme.backgroundColor);
-  d3.select("nav")
-    .style("background-color", theme.navColor);
-  d3.select(".navbar-brand")
-    .style("color", theme.navTextColor);
   
   const legend = [{
         name: "Cantons avec des formations renseignées",
@@ -188,6 +180,7 @@ const loadCantons = async (theme) => {
     displayLegend(legend);
 
     cantonPath = d3.selectAll("path")
+      .attr("class","canton-dataviz")
       .attr("fill",theme.colorCantonsEmpty)
       .attr("stroke","black")
 

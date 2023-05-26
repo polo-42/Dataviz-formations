@@ -1,0 +1,53 @@
+/*
+    define global css variables
+*/
+:root {
+    --primary-color: #b3ecff;
+    --secondary-color: #95c8ff7e;
+    --dark-color: #2C2C2C;
+    --light-color: #ffffff;
+}
+
+/*
+    define main html elements
+*/
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--light-color);
+}
+
+nav{
+    box-shadow: 0 0 1px 0 black;
+    border-bottom: solid 1px darkgrey;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+}
+
+nav a{
+    color: var(--light-color);
+}
+
+nav a:hover{
+    color: var(--light-color);
+    font-style: italic;
+}
+
+/*
+    define main classes
+*/
+.full-size {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.circle-dataviz:hover {
+    stroke-width: 7px !important;
+    opacity: 1 !important;  
+}
+
+.canton-dataviz:hover {
+    opacity: 0.8;
+}
