@@ -375,7 +375,9 @@ class BaseMapRenderer{
         const mapDimensions = document.getElementById("map").getBoundingClientRect();
         const scaleFactorX = ROOT_ELEMENT_WIDTH / mapDimensions.width;
         const scaleFactorY = ROOT_ELEMENT_HEIGHT / mapDimensions.height;
-        d3.select("#map").attr("transform", `scale(${Math.min(scaleFactorX, scaleFactorY)})`);
+        const moveTranslateX = (ROOT_ELEMENT_WIDTH - mapDimensions.width) / 16;
+        const moveTranslateY = (ROOT_ELEMENT_HEIGHT - mapDimensions.height) / 4;
+        d3.select("#map").attr("transform", `translate(${-moveTranslateX},${moveTranslateY}) scale(${Math.min(scaleFactorX, scaleFactorY)})`);
     }
 }
 
