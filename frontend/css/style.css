@@ -5,7 +5,12 @@
     --primary-color: #b3ecff;
     --secondary-color: #95c8ff7e;
     --dark-color: #2C2C2C;
+    --darkest-color: #101010;
     --light-color: #ffffff;
+
+    --formation-color: var(--primary-color);
+    --domain-color: var(--primary-color);
+    --canton-color: var(--primary-color);
 }
 
 /*
@@ -21,16 +26,33 @@ body {
 nav{
     box-shadow: 0 0 1px 0 black;
     border-bottom: solid 1px darkgrey;
+}
+
+.nav-dark{
     background-color: var(--dark-color);
     color: var(--light-color);
 }
 
-nav a{
+.nav-dark a{
     color: var(--light-color);
 }
 
-nav a:hover{
+.nav-dark a:hover{
     color: var(--light-color);
+    font-style: italic;
+}
+
+.nav-light{
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+.nav-light a{
+    color: var(--dark-color);
+}
+
+.nav-light a:hover{
+    color: var(--dark-color);
     font-style: italic;
 }
 
