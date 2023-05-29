@@ -129,7 +129,7 @@ const SWISS_SVG_MAP = `<path
      title="Campione d'Italia"
      id="IT" />`;
 /*
-    Generic utilities classes
+    Generic utilities classes used in the different views
 */
 
 class Caption{
@@ -202,6 +202,222 @@ class Tooltip{
         this.tooltip.remove();
     }
 }
+
+/*
+    Generic utilities object used in the different views
+*/
+
+const dataManager = {
+    API: BACKEND_URL+"/",
+
+    loadData: (endpoint) => {
+        return fetch(dataManager.API+endpoint)
+            .then(response => response.json())
+            .then(data => data);
+    },
+
+    loadDomains: () => {
+        return dataManager.loadData("domains");
+    },
+
+    loadCantons: () => {
+        return dataManager.loadData("cantons");
+    },
+    
+    loadFormations: (domainId) => {
+        return dataManager.loadData(`domains/${domainId}/formations`);
+    },
+}
+
+const loader = {
+    deactivate: function(){
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("dataviz").style.display = "block";
+    },
+
+    activate: function(){
+        document.getElementById("loader").style.display = "block";
+        document.getElementById("dataviz").style.display = "none";
+    }
+}
+
+/*
+    Base map renderer for MapView
+*/
+
+class BaseMapRenderer{
+
+    #svgMap;
+    #svg;
+    #path;
+
+    constructor(svgMap){
+        this.#svgMap = svgMap;
+    }
+
+    createRootSVG(){
+        d3.selectAll(`#${ROOT_ELEMENT_ID} svg`).remove();
+        d3.select(`#${ROOT_ELEMENT_ID}`)
+            .append("div")
+            .style("display","flex")
+            .style("justify-content","center")
+            .style("align-items","flex-start")
+            .html(`<svg
+                id="map" 
+                xmlns:mapsvg="http://mapsvg.com"
+                xmlns:dc="http://purl.org/dc/elements/1.1/"
+                xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                xmlns:svg="http://www.w3.org/2000/svg"
+                xmlns="http://www.w3.org/2000/svg"
+                mapsvg:geoViewBox="5.956532 47.808048 10.492377 45.817216"
+                width="1224.3984"
+                height="783.07391"
+                style="display: block;margin:auto;">`);
+        this.#svg = d3.select(`#map`).style("margin","auto");
+    }
+
+    initMap(){
+        this.#svg.html(this.#svgMap); 
+        this.#path = this.#svg.selectAll("path")
+            .attr("fill", CANTONS_EMPTY_COLOR)
+            .attr("stroke", "black");
+        this.scaleMap();
+    }
+
+    createMap(data, formattingFunctions, tooltip){
+        data.forEach(element => {
+            d3.select(`#${formattingFunctions.getId(element)}`)
+                .style("cursor", "pointer")
+                .attr("fill", CANTONS_COLOR)
+                .on("mouseover", () => {
+                    tooltip.show();
+                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
+                    const svgColor = d3.hsl(svgElement.style("fill"));  
+                    svgColor.opacity = 0.5;
+                    svgElement.style("fill", svgColor);
+
+                })
+                .on("mousemove", () => {
+                    tooltip.setPosition(d3.event.pageX + 20, d3.event.pageY - 75);
+                    tooltip.setContent(element);
+                })
+                .on("mouseleave", () => {
+                    tooltip.hide();
+                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
+                    const svgColor = d3.hsl(svgElement.style("fill"));
+                    svgColor.opacity = 1;
+                    svgElement.style("fill", svgColor);
+                })
+                .on("click", () => formattingFunctions.onClick(element));
+            });
+    }
+
+    removeAll(){
+        this.#svg.remove();
+    }
+
+    scaleMap(){
+        const mapDimensions = document.getElementById("map").getBoundingClientRect();
+        const scaleFactorX = ROOT_ELEMENT_WIDTH / mapDimensions.width;
+        const scaleFactorY = ROOT_ELEMENT_HEIGHT / mapDimensions.height;
+        const moveTranslateX = (ROOT_ELEMENT_WIDTH - mapDimensions.width) / 16;
+        const moveTranslateY = (ROOT_ELEMENT_HEIGHT - mapDimensions.height) / 2;
+        d3.select("#map").attr("transform", `translate(${-moveTranslateX},${moveTranslateY}) scale(${Math.min(scaleFactorX, scaleFactorY)-0.1})`);
+    }
+}
+
+/*
+    View for maps
+*/
+
+class MapView{
+    
+    #cantons;
+    #caption;
+    #mapRenderer;
+
+    constructor(cantons, caption, mapRenderer){
+        this.#cantons = cantons;
+        this.#caption = caption;
+        this.#mapRenderer = mapRenderer;
+    }
+
+    display(){
+        this.#caption.create();
+        this.#mapRenderer.render(this.#cantons);
+    }
+
+    remove(){
+        this.#mapRenderer.removeAll();
+    }
+
+    static renderCantonsView(){
+        loader.activate();
+        const cantons = dataManager.loadCantons();
+        cantons.then((cantons) =>{
+            loader.deactivate();
+            const view = new MapView(
+                cantons,
+                new Caption([
+                    {text: "Cantons avec des formations renseignées", color: CANTONS_COLOR},
+                    {text: "Cantons sans formations renseignées", color: CANTONS_EMPTY_COLOR}
+                ]),
+                new MapRenderer()
+            );
+            view.display();
+        });
+    }
+}
+
+class MapRenderer{
+
+#baseMapRenderer = new BaseMapRenderer(SWISS_SVG_MAP);
+#tooltip = new MapTooltip();
+#formattingCantons = {
+    getId: (canton) => `${canton.name}`,
+    onClick: (canton) => {
+        this.#baseMapRenderer.removeAll();
+        this.#tooltip.removeAll();
+        loader.activate();
+        
+        const formations = dataManager.loadFormations(canton.id);
+        formations.then((formations) => {
+            loader.deactivate();
+            const view = ElementView.renderFormationsView(formations);
+            view.display();
+        });
+    }
+}
+
+render(cantons){
+    this.#baseMapRenderer.createRootSVG();
+    this.#baseMapRenderer.initMap();
+    this.#baseMapRenderer.createMap(cantons, this.#formattingCantons, this.#tooltip);
+}
+
+removeAll(){
+    this.#baseMapRenderer.removeAll();
+    this.#tooltip.removeAll();
+}
+
+}
+
+class MapTooltip extends Tooltip{
+
+setContent(canton){
+    this.tooltip.html(
+        `<div class="card-title font-weight-bold">${canton.name}</div>
+        <p class="card-text">
+          Nombre de formations : ${canton.count}<br>
+        </p>`);
+    }
+
+}
+
+
+/*
+    Base circle renderer for CollectionView && ElementView
+*/
 
 class BaseCircleRenderer{
 
@@ -303,124 +519,6 @@ class BaseCircleRenderer{
     }
 }
 
-class BaseMapRenderer{
-
-    #svgMap;
-    #svg;
-    #path;
-
-    constructor(svgMap){
-        this.#svgMap = svgMap;
-    }
-
-    createRootSVG(){
-        d3.selectAll(`#${ROOT_ELEMENT_ID} svg`).remove();
-        d3.select(`#${ROOT_ELEMENT_ID}`)
-            .append("div")
-            .html(`<svg
-                id="map" 
-                xmlns:mapsvg="http://mapsvg.com"
-                xmlns:dc="http://purl.org/dc/elements/1.1/"
-                xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                xmlns:svg="http://www.w3.org/2000/svg"
-                xmlns="http://www.w3.org/2000/svg"
-                mapsvg:geoViewBox="5.956532 47.808048 10.492377 45.817216"
-                width="1224.3984"
-                height="783.07391"
-                style="display: block;margin:auto;">`);
-        this.#svg = d3.select(`#map`);
-    }
-
-    initMap(){
-        this.#svg.html(this.#svgMap); 
-        this.#path = this.#svg.selectAll("path")
-            .attr("fill", CANTONS_EMPTY_COLOR)
-            .attr("stroke", "black");
-        this.scaleMap();
-    }
-
-    createMap(data, formattingFunctions, tooltip){
-        data.forEach(element => {
-            d3.select(`#${formattingFunctions.getId(element)}`)
-                .style("cursor", "pointer")
-                .attr("fill", CANTONS_COLOR)
-                .on("mouseover", () => {
-                    tooltip.show();
-                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
-                    const svgColor = d3.hsl(svgElement.style("fill"));  
-                    svgColor.opacity = 0.5;
-                    svgElement.style("fill", svgColor);
-
-                })
-                .on("mousemove", () => {
-                    tooltip.setPosition(d3.event.pageX + 20, d3.event.pageY - 75);
-                    tooltip.setContent(element);
-                })
-                .on("mouseleave", () => {
-                    tooltip.hide();
-                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
-                    const svgColor = d3.hsl(svgElement.style("fill"));
-                    svgColor.opacity = 1;
-                    svgElement.style("fill", svgColor);
-                })
-                .on("click", () => formattingFunctions.onClick(element));
-            });
-    }
-
-    removeAll(){
-        this.#svg.remove();
-    }
-
-    scaleMap(){
-        const mapDimensions = document.getElementById("map").getBoundingClientRect();
-        const scaleFactorX = ROOT_ELEMENT_WIDTH / mapDimensions.width;
-        const scaleFactorY = ROOT_ELEMENT_HEIGHT / mapDimensions.height;
-        const moveTranslateX = (ROOT_ELEMENT_WIDTH - mapDimensions.width) / 16;
-        const moveTranslateY = (ROOT_ELEMENT_HEIGHT - mapDimensions.height) / 4;
-        d3.select("#map").attr("transform", `translate(${-moveTranslateX},${moveTranslateY}) scale(${Math.min(scaleFactorX, scaleFactorY)})`);
-    }
-}
-
-
-
-/*
-    Generic utilities object
-*/
-
-const dataManager = {
-    API: BACKEND_URL+"/",
-
-    loadData: (endpoint) => {
-        return fetch(dataManager.API+endpoint)
-            .then(response => response.json())
-            .then(data => data);
-    },
-
-    loadDomains: () => {
-        return dataManager.loadData("domains");
-    },
-
-    loadCantons: () => {
-        return dataManager.loadData("cantons");
-    },
-    
-    loadFormations: (domainId) => {
-        return dataManager.loadData(`domains/${domainId}/formations`);
-    },
-}
-
-const loader = {
-    deactivate: function(){
-        document.getElementById("loader").style.display = "none";
-        document.getElementById("dataviz").style.display = "block";
-    },
-
-    activate: function(){
-        document.getElementById("loader").style.display = "block";
-        document.getElementById("dataviz").style.display = "none";
-    }
-}
-
 /*
     View for collections
 */
@@ -509,94 +607,6 @@ class CollectionTooltip extends Tooltip{
     }
 
 }
-
-/*
-    View for maps
-*/
-
-class MapView{
-    
-        #cantons;
-        #caption;
-        #mapRenderer;
-    
-        constructor(cantons, caption, mapRenderer){
-            this.#cantons = cantons;
-            this.#caption = caption;
-            this.#mapRenderer = mapRenderer;
-        }
-    
-        display(){
-            this.#caption.create();
-            this.#mapRenderer.render(this.#cantons);
-        }
-
-        remove(){
-            this.#mapRenderer.removeAll();
-        }
-    
-        static renderCantonsView(){
-            loader.activate();
-            const cantons = dataManager.loadCantons();
-            cantons.then((cantons) =>{
-                loader.deactivate();
-                const view = new MapView(
-                    cantons,
-                    new Caption([
-                        {text: "Cantons avec des formations renseignées", color: CANTONS_COLOR},
-                        {text: "Cantons sans formations renseignées", color: CANTONS_EMPTY_COLOR}
-                    ]),
-                    new MapRenderer()
-                );
-                view.display();
-            });
-        }
-}
-
-class MapRenderer{
-
-    #baseMapRenderer = new BaseMapRenderer(SWISS_SVG_MAP);
-    #tooltip = new MapTooltip();
-    #formattingCantons = {
-        getId: (canton) => `${canton.name}`,
-        onClick: (canton) => {
-            this.#baseMapRenderer.removeAll();
-            this.#tooltip.removeAll();
-            loader.activate();
-            
-            const formations = dataManager.loadFormations(canton.id);
-            formations.then((formations) => {
-                loader.deactivate();
-                const view = ElementView.renderFormationsView(formations);
-                view.display();
-            });
-        }
-    }
-
-    render(cantons){
-        this.#baseMapRenderer.createRootSVG();
-        this.#baseMapRenderer.initMap();
-        this.#baseMapRenderer.createMap(cantons, this.#formattingCantons, this.#tooltip);
-    }
-
-    removeAll(){
-        this.#baseMapRenderer.removeAll();
-        this.#tooltip.removeAll();
-    }
-
-}
-
-class MapTooltip extends Tooltip{
-
-    setContent(canton){
-        this.tooltip.html(
-            `<div class="card-title font-weight-bold">${canton.name}</div>
-            <p class="card-text">
-              Nombre de formations : ${canton.count}<br>
-            </p>`);
-        }
-
- }
 
 /*
     View for elements

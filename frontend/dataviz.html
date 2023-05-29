@@ -20,8 +20,10 @@
         <i class="fa fa-graduation-cap" aria-hidden="true"></i>
         DatavizFormationCH - <i style="font-size:medium">Reprenez le contrôle de votre carrière</i>
     </a>
-    <a class="nav-link" href="./infos.html">À propos</a>
-    <button id="changeViz" type="button" class="btn btn-outline-light">Changer de visualisation</button>
+    <div class="row">
+        <a class="nav-link" id="changeViz" href="#">Voir les domaines de formation</a>
+        <a class="nav-link" href="./infos.html">À propos</a>
+    </div>
     </nav>
 
     <div id="loader"></div> 
@@ -45,15 +47,17 @@
         
         let currentView = "cantons";
         loadCantonsView();
+
         d3.select("#changeViz").on("click", function() {
             if (currentView == "cantons") {
                 loadDomainsView();
                 currentView = "domains";
-
+                this.innerHTML = "Voir la carte interactive";
             } else {
                 loadCantonsView();
                 currentView = "cantons";
-            }
+                this.innerHTML = "Voir les domaines de formation";
+            }   
         });
         
     </script>
