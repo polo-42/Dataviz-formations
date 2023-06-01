@@ -213,7 +213,8 @@ const dataManager = {
     loadData: (endpoint) => {
         return fetch(dataManager.API+endpoint)
             .then(response => response.json())
-            .then(data => data);
+            .then(data => data)
+            .catch(_ => window.open("error.html", "_self"));
     },
 
     loadDomains: () => {
@@ -389,10 +390,10 @@ class MapRenderer{
     }
 }
 
-render(cantons){
+render(cantonsData){
     this.#baseMapRenderer.createRootSVG();
     this.#baseMapRenderer.initMap();
-    this.#baseMapRenderer.createMap(cantons, this.#formattingCantons, this.#tooltip);
+    this.#baseMapRenderer.createMap(cantonsData, this.#formattingCantons, this.#tooltip);
 }
 
 removeAll(){
@@ -404,11 +405,11 @@ removeAll(){
 
 class MapTooltip extends Tooltip{
 
-setContent(canton){
+setContent(cantonData){
     this.tooltip.html(
-        `<div class="card-title font-weight-bold">${canton.name}</div>
+        `<div class="card-title font-weight-bold">${cantonData.name}</div>
         <p class="card-text">
-          Nombre de formations : ${canton.count}<br>
+          Nombre de formations : ${cantonData.count}<br>
         </p>`);
     }
 
@@ -582,12 +583,12 @@ class CollectionCircleRenderer{
         }
     }
 
-    render(collections){
+    render(collectionsData){
         this.#baseCircleRenderer.createRootSVG();
-        this.#baseCircleRenderer.initCircles(collections);
+        this.#baseCircleRenderer.initCircles(collectionsData);
         this.#baseCircleRenderer.createCircles(this.#formattingCircle, this.#tooltip);
         this.#baseCircleRenderer.createLabels(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, collections);
+        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, collectionsData);
     }
 
     removeAll(){
@@ -599,10 +600,10 @@ class CollectionCircleRenderer{
 
 class CollectionTooltip extends Tooltip{
 
-    setContent(collection){
+    setContent(collectionData){
         this.tooltip.html(
-            `<div class="card-title font-weight-bold">${collection.name}</div>
-            <p class="card-text">Nombre de formations : ${collection.count}</p>`
+            `<div class="card-title font-weight-bold">${collectionData.name}</div>
+            <p class="card-text">Nombre de formations : ${collectionData.count}</p>`
         );
     }
 
@@ -655,26 +656,26 @@ class ElementCircleRenderer{
         }
     }
 
-    render(elements){
+    render(elementsData){
         this.#baseCircleRenderer.createRootSVG();
-        this.#baseCircleRenderer.initCircles(elements);
+        this.#baseCircleRenderer.initCircles(elementsData);
         this.#baseCircleRenderer.createCircles(this.#formattingCircle, this.#tooltip);
         this.#baseCircleRenderer.createLabels(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, elements);
+        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, elementsData);
     }
 
 }
 
 class ElementTooltip extends Tooltip{
     
-    setContent(element){
+    setContent(elementData){
         this.tooltip.html(
-            `<div class="card-title font-weight-bold">${element.title}</div>
+            `<div class="card-title font-weight-bold">${elementData.title}</div>
             <p class="card-text">
-              Degré : ${element.degree}<br>
-              Langue d'enseignement : ${element.lang}<br>
-              Lieu de formation : ${element.canton}<br>
-              Nombre de crédits ECTS (approx.): ${element.creditECTS}<br>
+              Degré : ${elementData.degree}<br>
+              Langue d'enseignement : ${elementData.lang}<br>
+              Lieu de formation : ${elementData.canton}<br>
+              Nombre de crédits ECTS (approx.): ${elementData.creditECTS}<br>
               <small>cliquez sur la formation pour en savoir plus</small>
             </p>`);
     }
