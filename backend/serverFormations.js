@@ -80,6 +80,6 @@ app.get("/cantons/:idCanton/formations", (req, res) => {
   res.send(JSON.stringify(formations));
 });
 
-app.listen(port, () => {
-  console.log(`Backend app listening on port ${port}!`);
+app.listen(_, () => {
+  console.log(`All done ! DatavizFormationCH backend is listening...`);
 });
