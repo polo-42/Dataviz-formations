@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "name": "Sciences informatiques",
+        "count": 34
+    },
+    {
+        "id": 2,
+        "name": "Sciences des données",
+        "count": 19
+    },
+    {
+        "id": 3,
+        "name": "Intelligence artificielle",
+        "count": 5
+    },
+    {
+        "id": 4,
+        "name": "Informatique pour la médecine",
+        "count": 9
+    },
+    {
+        "id": 5,
+        "name": "Bioinformatique",
+        "count": 4
+    },
+    {
+        "id": 6,
+        "name": "Systèmes d'information",
+        "count": 11
+    },
+    {
+        "id": 7,
+        "name": "Informatique pour la linguistique",
+        "count": 3
+    },
+    {
+        "id": 8,
+        "name": "Ingéniérie informatique",
+        "count": 18
+    },
+    {
+        "id": 9,
+        "name": "Informatique pour les sciences humaines",
+        "count": 6
+    },
+    {
+        "id": 10,
+        "name": "Sécurité numérique",
+        "count": 3
+    },
+    {
+        "id": 11,
+        "name": "Mathématiques",
+        "count": 2
+    },
+    {
+        "id": 12,
+        "name": "Robotique",
+        "count": 2
+    }
+]

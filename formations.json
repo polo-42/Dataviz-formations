@@ -1,0 +1,89 @@
+[
+    {
+        "title": "Communication Systems / Systèmes de communication",
+        "lang": "anglais",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32233",
+        "location": "VD",
+        "duration": "120"
+    },
+    {
+        "title": "Computational Social Sciences",
+        "lang": "anglais",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=63433",
+        "location": "LU",
+        "duration": "120"
+    },
+    {
+        "title": "Information & Cyber Security",
+        "lang": "allemand",
+        "degree": "Bachelor",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=59286",
+        "location": "ZG"
+    },
+    {
+        "title": "Information Systems and Digital Innovation / Systèmes d'information et innovation numérique",
+        "lang": "français - anglais",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32336",
+        "location": "VD",
+        "duration": "90"
+    },
+    {
+        "title": "Informatique et systèmes de communication",
+        "lang": "français - allemand",
+        "degree": "Bachelor",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=69148",
+        "location": "GE",
+        "duration": "240"
+    },
+    {
+        "title": "International IT Management",
+        "lang": "anglais",
+        "degree": "Bachelor",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=58956",
+        "location": "ZG",
+        "duration": "180"
+    },
+    {
+        "title": "Law in Legal Issues, Crime and Security of Information Technologies / Droit, criminalité et sécurité des technologies de l'information",
+        "lang": "français",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32574",
+        "location": "VD",
+        "duration": "120"
+    },
+    {
+        "title": "Robotics, Systems and Control (Robotik), spezialisierter Master",
+        "lang": "anglais",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32939",
+        "location": "ZH",
+        "duration": "90"
+    },
+    {
+        "title": "Systèmes de communication",
+        "lang": "français",
+        "degree": "Bachelor",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32131",
+        "location": "VD",
+        "duration": "180"
+    },
+    {
+        "title": "Systèmes d'information et science des services",
+        "lang": "français",
+        "degree": "Bachelor",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=32475",
+        "location": "GE",
+        "duration": "180"
+    },
+    {
+        "title": "Systèmes et services numériques",
+        "lang": "français - anglais",
+        "degree": "Master",
+        "link": "orientation.ch/dyn/show/4009?lang=fr&idx=120&id=75055",
+        "location": "GE",
+        "duration": "90"
+    }
+]

@@ -1,26 +1,306 @@
-/*
-    Global constants for the dataviz
-    These constants are used in the different classes below
-*/
-
 const ROOT_ELEMENT_ID = "dataviz";
 
-const size = document.querySelector(`#${ROOT_ELEMENT_ID}`)
-    .getBoundingClientRect();
+/*
+    Visualisation des domaines et des formations
+*/
 
-const ROOT_ELEMENT_WIDTH = size.width - 50;
-const ROOT_ELEMENT_HEIGHT = size.height + 100;
-const ROOT_ELEMENT_CENTER_X = ROOT_ELEMENT_WIDTH / 2;
-const ROOT_ELEMENT_CENTER_Y = ROOT_ELEMENT_HEIGHT / 2;
+function createDomainsView(domains){
+    
+    createCaption([
+        {
+            "color": getColor(),
+            "text": "Domaines informatique"
+        }
+    ])
 
-const DOMAINS_COLOR = "#b3ecff";
-const BACHELOR_COLOR = "#ffcc99";
-const MASTER_COLOR = "#ff9999";
-const CANTONS_COLOR = "#99ff99";
-const CANTONS_EMPTY_COLOR = "#e6ffe6";
+    createCircles(domains, getId, getRadius, getColor, getReducedName, onClick, setTooltipHtml);
+    
+    function getId(domain){
+        return domain.name.replaceAll(' ','').replaceAll('\'','');
+    }
 
-const BACKEND_URL = "http://localhost:3000";
-const SWISS_SVG_MAP = `<path
+    function getRadius(domain){
+        return domain.formations.length*4+10;
+    }
+
+    function getColor(_ = undefined){
+        return "#b3ecff";
+    }
+
+    function getReducedName(domain){
+        return domain.name.substr(0, Math.min(domain.formations.length, domain.name.length));
+    }
+
+    function onClick(domain){
+        removeCircles();
+        removeCaption();
+        createFormationsView(domain.formations);
+    }
+
+    function setTooltipHtml(domain){
+        return `
+            <div class="card-title font-weight-bold">${domain.name}</div>
+            <p class="card-text">Nombre de formations : ${domain.formations.length}</p>
+            `;
+    }
+
+}
+
+function createFormationsView(formations){
+
+    createCaption([
+        {
+            "color": getColor({ degree: "Bachelor" }),
+            "text": "Bachelor"
+        },
+        {
+            "color": getColor({ degree: "Master" }),
+            "text": "Master"
+        }
+    ]);
+
+    createCircles(formations, getId, getRadius, getColor, getReducedName, onClick, setTooltipHtml);
+
+    function getId(formation){
+        return 'formation-'+formation.link.split("=").pop();
+    }
+
+    function getRadius(_){
+        return 30;
+    }
+
+    function getColor(formation){
+        return formation.degree === "Master" ? "#ff9999" : "#ffcc99";
+    }
+
+    function getReducedName(formation){
+        return formation.title.substr(0, Math.min(5, formation.title.length));
+    }
+
+    function onClick(formation){
+        window.open(`https://${formation.link}`,'_blank');
+    }
+
+    function setTooltipHtml(formation){
+        return `
+        <div class="card-title font-weight-bold">${formation.title}</div>
+            <p class="card-text">
+            Degré : ${formation.degree}<br>
+            Langue d'enseignement : ${formation.language}<br>
+            Lieu de formation : ${formation.location.city} (${formation.location.canton}) <br>
+            Nombre de crédits ECTS (approx.): ${formation.duration}<br>
+            <small>cliquez sur la formation pour en savoir plus</small>
+        </p>`
+
+    }
+}
+
+function createCircles(data, getId, getRadius, getColor, getReducedName, onClick, setTooltipHtml) {
+    
+    const size = document.querySelector(`#${ROOT_ELEMENT_ID}`).getBoundingClientRect();
+    size.width -= 50;
+    size.height += 100;
+
+    const center = {
+        x: size.width / 2,
+        y: size.height / 2
+    }
+
+    const tooltip = createTooltip();
+
+    const svg = d3.select(`#${ROOT_ELEMENT_ID}`)
+        .append("svg")
+        .attr("width", size.width)
+        .attr("height", size.height)
+        .attr("viewBox", `0 0 ${size.width} ${size.height}`);
+    
+    const groups = svg.selectAll("g")
+        .data(data)
+        .enter()
+        .append("g");
+    
+    const circles = groups.append("circle")
+        .attr("id", getId)
+        .attr("r", getRadius)
+        .attr("fill", getColor)
+        .attr("stroke", "black")
+        .attr("stroke-width", "1")
+        .attr("cx", center.x)
+        .attr("cy", center.y)
+        .style("cursor", "pointer")
+        .on("click", onClick);
+
+    addMouseInteractions(circles);
+    
+    const labels = groups.append("text")
+        .attr("dx", center.x)
+        .attr("dy", center.y)
+        .style("font-family", "monospace")
+        .text(getReducedName)
+        .style("cursor", "pointer")
+        .on("click", onClick);
+    
+    addMouseInteractions(labels);
+
+    const simulation = d3.forceSimulation()
+        .force("center", d3.forceCenter().x(center.x).y(center.y))
+        .force("charge", d3.forceManyBody().strength(.1))
+        .force("collide", d3.forceCollide().strength(.2).radius((d) => getRadius(d) + 10).iterations(1))
+    
+    simulation
+        .nodes(data)
+        .on("tick", (_) => {
+            circles
+                .attr("cx", (d) => d.x)
+                .attr("cy", (d) => d.y)
+            labels
+                .attr("dx", (d) => d.x - getReducedName(d).length*4.45)
+                .attr("dy", (d) => d.y + 5);
+        })
+
+
+    function addMouseInteractions(svgElement){
+        svgElement.on("mouseover", (d) => {
+                tooltip.style("opacity", "1")
+                    .style("z-index", 1);
+                d3.select(`#${getId(d)}`).attr("stroke-width", "3");
+            })
+            .on("mousemove", (d) => {
+                tooltip
+                    .style("left", `${d3.event.pageX + 20}px`)
+                    .style("top", `${d3.event.pageY - 75}px`)
+                    .html(setTooltipHtml(d));
+            })
+            .on("mouseleave", (d) => {
+                tooltip.style("opacity", "0")
+                    .style("z-index",-1);
+                d3.select(`#${getId(d)}`).attr("stroke-width", "1")
+            })
+    }
+
+}
+
+function removeCircles(){
+    d3.select(`#${ROOT_ELEMENT_ID} > svg`).remove();
+    d3.selectAll('.tooltip').remove();
+}
+
+/* 
+    Map
+*/
+
+function createMapView(cantons){
+
+    createCaption([
+        {
+            "color": getColor(),
+            "text": "Cantons avec formations renseignées"
+        },
+        {
+            "color": getEmptyColor(),
+            "text": "Cantons sans formations renseignées"
+        }
+    ])
+
+    const tooltip = createTooltip();
+
+    d3.select(`#${ROOT_ELEMENT_ID}`)
+        .append("div")
+        .style("display","flex")
+        .style("justify-content","center")
+        .style("align-items","flex-start")
+        .html(`<svg
+            id="map" 
+            xmlns:mapsvg="http://mapsvg.com"
+            xmlns:dc="http://purl.org/dc/elements/1.1/"
+            xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+            xmlns:svg="http://www.w3.org/2000/svg"
+            xmlns="http://www.w3.org/2000/svg"
+            mapsvg:geoViewBox="5.956532 47.808048 10.492377 45.817216"
+            width="1224.3984"
+            height="783.07391"
+            style="display: block;margin:auto;">`);
+
+    const svg = d3.select("#map")
+        .style("margin","auto")
+        .html(getSwissMap());
+
+    const paths = svg.selectAll("path")
+        .attr("fill", getEmptyColor())
+        .attr("stroke", "black");
+    
+    scaleMap();
+
+    cantons.forEach(canton => {
+        d3.select(`#${canton.name}`)
+            .style("cursor", "pointer")
+            .attr("fill", getColor())
+            .on("mouseover", (d) => {
+                tooltip.style("opacity", "1")
+                    .style("z-index", 1);
+                d3.select(`#${canton.name}`)
+                    .style("opacity", 0.5);
+            })
+            .on("mousemove", (d) => {
+                tooltip
+                    .style("left", `${d3.event.pageX + 20}px`)
+                    .style("top", `${d3.event.pageY - 75}px`)
+                    .html(setTooltipHtml(canton));
+            })
+            .on("mouseleave", (d) => {
+                tooltip.style("opacity", "0")
+                    .style("z-index",-1);
+                    d3.select(`#${canton.name}`)
+                    .style("opacity", 1);
+            })
+            .on("click", () => {
+                removeMap();
+                removeCaption();
+                createFormationsView(canton.formations);
+            });
+    });
+    
+    function scaleMap(){
+        const size = document.querySelector(`#${ROOT_ELEMENT_ID}`).getBoundingClientRect();
+        size.width -= 50;
+        size.height += 100;
+
+        const mapDimensions = document.getElementById("map").getBoundingClientRect();
+        const scaleFactorX = size.width / mapDimensions.width;
+        const scaleFactorY = size.height / mapDimensions.height;
+        const moveTranslateX = (size.width - mapDimensions.width) / 16;
+        const moveTranslateY = (size.height - mapDimensions.height) / 2;
+
+        d3.select("#map").attr("transform", `translate(${-moveTranslateX},${moveTranslateY - 50}) scale(${Math.min(scaleFactorX, scaleFactorY)-0.25})`);
+
+    }
+
+    function setTooltipHtml(canton){
+        return `
+            <div class="card-title font-weight-bold">${canton.name}</div>
+            <p class="card-text">
+            Nombre de formations : ${canton.formations.length}<br>
+            </p>
+        `;
+
+    }
+    
+    function getEmptyColor(){
+        return "#e6ffe6";
+    }
+
+    function getColor(){
+        return "#99ff99";
+    }
+
+    function removeMap(){
+        d3.select("#map").remove();
+        d3.selectAll('.tooltip').remove();
+    }
+}
+
+function getSwissMap(){
+    return `<path
      d="m 674.70453,276.70045 2.7,-1.86 3.8,-3.28 3.59,5.02 -0.19,5.22 0,0 -4.4,-2.29 -0.48,-2.13 -0.43,-0.28 -0.35,0.16 -0.49,-0.35 -1.64,0.75 -0.7,-0.55 -0.43,0.24 -0.11,-0.55 -0.65,0.28 -0.22,-0.38 z m -62.22,-195.19 0.86,-0.28 2.32,-2.59 2.38,-0.12 2.83,-1.16 0.87,0.28 0.92,1.92 0.46,0.28 3.13,-0.8 1.94,0.12 1.7,0.64 1.86,1.36 0.19,1.12 -0.76,3.55 0.78,2.03 1.08,1.12 2.32,1.04 2.73,3.43 1.78,1.28 1.35,0.4 7.53,0.32 6.31,1.6 0.59,-0.36 0.46,-1.79 0.86,-1.12 1.27,-1 1.02,-0.2 5.67,3.19 0,0 -0.46,3.75 -0.62,1.56 0.19,3.55 -1.62,0.4 -1.62,2.87 0.3,1 -0.86,0.8 -1.67,0.72 0.19,1.31 -0.81,1.03 -2.13,-1.19 -0.81,0.88 -0.24,3.03 -0.81,2.31 -2.08,1.08 -2.32,0.04 0.03,0.96 -0.76,0.8 -0.32,1.51 0.08,0.52 0.97,0.44 -0.92,0.8 0.95,1.83 0,2.71 0.51,2.03 2.56,-0.16 0.19,0.32 -0.13,2.15 0.48,1.51 -1,0.48 -1,0.04 -0.43,1.39 0.81,0.48 0.16,0.96 0.92,0.92 0.14,0.68 0.67,0.44 0.49,-0.28 0.24,0.2 0.16,0.95 1.38,0.16 0.92,1.75 -0.84,0.68 -0.67,0.12 -0.38,1.27 0.27,1.95 0.48,0.28 0.03,0.91 0.3,0.36 -0.11,0.52 -0.68,1.03 -2.19,0.04 0.11,0.84 0.92,0.64 2.4,0.4 0.59,3.82 -0.89,1.07 -0.62,-0.44 -0.32,0.44 0.43,0.44 -0.97,1.91 0.54,1.11 -0.21,1.39 -1.51,0.91 -0.27,0.72 1.02,-0.04 0.92,1.35 0.4,1.31 2.65,1.31 0.65,5.09 0.38,0.75 0.76,0.44 0.03,1.27 1.89,0.44 0.03,0.87 -0.48,1.11 0.38,1.27 0.06,2.15 0.43,0.68 -0.62,0.95 -0.73,2.42 0.89,2.02 0.7,0.36 0.57,0.91 1.16,0.48 0,1.23 -1.05,2.3 0.3,0.79 0.46,0.08 0.38,0.52 3.7,-0.91 1.38,0.6 0.54,-0.63 1.11,-0.2 0.38,-0.6 1.84,-0.71 0.35,-1.11 1.08,0.04 -1.54,2.82 -0.16,1.43 -0.94,1.23 -1.22,0.79 0.08,0.75 -1.32,0.32 -1.13,1.59 -0.03,1.07 -0.94,0.48 0.54,1.11 -0.41,1.47 -2.27,1.39 -1.19,1.47 -3.27,0.87 -0.13,0.4 -1.59,0.95 -1.08,-0.95 -0.67,-0.08 -0.65,0.32 0.92,1.71 0.62,2.94 2.02,2.06 0.06,1.15 -0.54,1.74 1.14,2.18 -0.54,2.06 1.73,2.14 0,0 0.59,1.23 -1.22,2.26 -0.11,1.47 -2.54,2.77 -0.59,1.74 0.54,2.69 1.16,1.78 -0.19,2.34 0.4,2.67 0.92,2.34 -0.11,0.87 -1.08,1.78 -0.21,0.99 0.4,3.56 0.24,0.44 1.51,0.36 0.76,0.55 1.11,3.84 0,2.26 -0.89,1.94 0.68,2.06 0.11,1.5 -0.76,1.7 0,0 -1.56,1.07 -0.84,-0.24 -1.51,0.16 -0.4,-0.47 -0.68,0.32 -0.7,-0.51 -5.18,-1.42 -2.67,-1.07 -0.27,-2.65 -0.68,-0.32 -0.05,-1.19 -2.56,-3.16 0.06,-0.67 -0.62,-0.51 0.24,-0.36 -0.94,-1.66 -0.78,-0.39 -0.57,-1.5 -0.19,-4.35 -2.13,-3.6 0,-1.67 -0.65,-1.58 0.16,-0.99 -0.62,-2.06 -0.38,-0.51 -1.32,-0.24 -0.19,-0.35 0.43,-2.26 -1.02,-1.31 -0.78,-4.44 0.38,-1.23 -0.89,-2.3 -1.92,-2.85 -0.38,0.36 -0.78,-0.59 -1.19,-2.38 -0.05,-1.31 -0.46,-1.11 1.38,-2.54 -1.43,-0.48 -1.57,-2.06 -2.37,-1.27 -0.22,-0.4 -1.94,0.56 -0.3,-0.99 -2.4,0.2 -0.49,-1.59 -2.4,0.2 -0.51,1.9 -1.13,0.16 0,0.52 -0.65,0.6 0.11,0.79 -0.32,0.2 0,0.44 0.24,0.91 -1.7,0.04 -1.7,-0.56 -0.46,0.16 -2.19,8.36 -3.35,2.18 -0.76,1.7 0.27,1.59 -0.32,0.99 -0.35,-0.08 0,2.46 0.46,0.2 -0.14,1.51 -2.99,-0.32 -0.05,0.59 -2,1.11 -1.35,-0.12 -0.97,0.4 -0.89,-2.22 -0.65,-0.63 -0.65,0.4 -0.54,-0.51 -0.4,0.16 -1.54,-1.39 0.05,-2.02 -1.19,-0.28 0.05,-0.67 3.18,-0.56 0.65,-0.44 0.97,0.75 0.49,-0.12 -0.67,-4.87 -2.21,1.11 -7.72,1.23 -1.32,0.48 -0.08,0.67 -1.32,0.83 -1.81,-0.83 -2.81,-0.36 -0.84,-1.82 0.03,-1.43 -1.78,-2.81 -2.67,-1.19 -2.91,1.23 -0.4,0.99 -0.84,0.2 -0.32,0.79 -2.16,0 -0.81,-0.63 -1.27,0.36 0.19,1.31 1.59,2.06 -0.59,0.4 -2.51,0.87 -0.54,-0.28 -5.34,0.95 -0.43,0.59 -3.48,-1.43 0.19,-5.98 -3.05,-4.28 -0.32,-1.94 -2.4,-2.54 -2.62,2.26 -3.29,0.56 -0.51,-0.67 -4.29,-0.36 -1.4,0.91 0.27,2.34 2.7,6.06 -7.53,6.98 -3.27,-0.83 -2.94,-2.54 -3.59,0.48 -5.67,1.47 -2.91,0.99 -2.78,1.47 -2.37,-0.36 -1.19,-0.67 -1,0.04 -0.35,-0.63 -1.32,-0.79 0,0 -1.08,-4.56 -0.46,-0.4 0.4,-0.59 0.35,-1.66 -0.46,-3.61 0,0 0,0 0,0 1.46,-0.48 2.4,-2.5 0.68,-1.31 0.3,-2.06 2.16,-3.69 2.43,-6.03 1.94,-0.95 0.78,-0.79 1.59,-0.32 2.19,0.44 0.76,-0.12 0.54,-1.59 1.59,-1.63 0,-3.33 1.81,-3.29 1.08,-1.31 -0.08,-1.39 3.43,3.53 7.53,0.64 0.24,0.91 -0.46,4.37 0.76,0.79 6.5,-1.98 0.51,-0.99 1.84,-1.27 0.51,-0.24 0.32,0.28 0.65,-0.56 0.81,-1.51 1.35,-0.24 2.54,-1.39 0.38,-0.95 -0.67,-1.59 -0.03,-0.91 2,-1.71 0.35,-1.98 -0.54,-0.87 1.54,-1.47 1,-1.47 0.94,-0.32 0.59,-1.43 0.24,0 0.35,-1.91 -0.19,-0.99 0.78,-2.46 -0.08,-1.43 -1,-3.97 -1.65,-0.08 -0.08,0.68 -1.7,-0.79 0.19,-3.42 -1.48,-1.91 -3.43,-0.36 -1.22,-0.52 -0.46,-0.99 -1.43,-0.2 -0.89,0.24 -2.19,-2.19 -2.91,-1.35 0,0 0,0 0,0 5.4,-2.35 0.32,0.04 0.19,2.19 0.41,0 0.49,-2.74 -0.65,-0.72 0.35,-0.48 -0.78,-2.19 0.14,-1.87 -1,-2.39 -1.35,-1.31 0.32,-0.76 -0.35,-1.75 -2,-1.63 -1.73,1.47 -0.22,1.35 -1.21,0 0,0 0,0 0,0 0.46,-1.35 -0.73,-0.28 -1.24,-1.15 -0.54,-0.36 -2.13,0.32 1.11,-4.62 0.22,-4.3 -1.83,1 -3.08,0.16 -2.16,-0.08 -2.19,-0.83 -1.46,-0.12 -0.35,-0.76 -0.14,-2.07 -1.27,-1.83 -0.27,-1.71 -0.86,-0.44 -0.38,-1.55 -2.54,-0.96 -1.48,-1.91 -0.35,-0.16 -0.46,0.32 0.05,-4.02 -1.24,0.6 -0.38,0.84 -1.54,0 0.14,-0.95 -0.54,-1.87 -1.38,-2.63 -0.84,-0.48 -0.51,-0.24 -0.54,0.16 -1.19,0.84 -1.97,-0.8 -1.59,0.28 0.54,0.92 -0.13,0.48 -0.3,0.04 0,3.86 -0.3,1.24 -0.65,1.03 -2.1,2.51 -2.43,2.23 -1.59,2.19 -1.11,0 -1.24,-0.68 -0.24,0.32 0.24,0.72 -0.27,0.32 -0.7,-0.32 -0.51,0.16 -0.86,1.03 -0.7,-0.12 0.97,-1.43 0.51,-1.47 -0.05,-1.15 -0.81,-0.84 0.11,-2.03 -0.3,-1.27 0.59,-1.15 -0.11,-0.68 -1,-0.72 -1.27,0.04 -6.34,-2.19 -0.7,0.28 -1.48,-0.04 -2.51,-0.96 -0.48,-2.19 -1.56,0.44 -1.19,-0.48 -0.51,0.08 -0.81,-1.35 -1,0.32 -1.38,-0.28 -0.32,-1.04 0,0 1.62,-0.84 3.99,0.12 2.89,-0.68 1.35,-0.52 1.97,-1.43 4.08,-1.47 2.27,-0.32 3.62,-1.79 1.16,-2.39 3,-2.27 1.48,-5.9 0.62,-1.16 0.76,-0.4 2.83,0.52 0.67,0.4 0.76,1.04 1,0.36 1.59,-0.08 3.75,-2.07 1.86,-0.4 4.32,0.04 2,0.44 3.02,2.67 1.73,3.67 0.35,1.87 -0.92,2.87 0.46,2.07 0.94,1.59 1.73,1.16 3.72,0.32 2.94,1.12 1.3,-0.8 1.16,-3.47 0.81,-0.88 0.89,-0.44 4.18,1.04 7.5,-0.4 1.38,0.44 2,1.48 1.62,0.32 5.15,-1.12 2.08,-1.04 3.83,-2.83 1.62,-0.56 1.27,0.4 2.43,2.15 1.16,0.28 1.22,-0.2 1.51,-1.04 0.89,-1.16 1.08,-5.14 1.4,-2.03 1.59,-0.92 5.72,-0.16 0.51,-0.68 0.22,-1.67 2.62,-2.35 1.46,0 1.89,0.92 1.24,-0.4 2.48,-2.75 2.7,-1.32 2.59,-4.63 2.08,-1.56 1.97,-0.12 2.56,1.08 0.73,1.2 0.68,3.43 0.52,0.47 z"
      title="Aargau"
      id="AG" />
@@ -128,559 +408,56 @@ const SWISS_SVG_MAP = `<path
      d="m 813.89453,726.86045 0.38,-0.23 0.73,-3.71 -0.65,-1.55 0.03,-2.48 -2.65,-0.85 -2.05,7.51 1.27,0.74 1.54,0.5 1.4,0.07 z"
      title="Campione d'Italia"
      id="IT" />`;
-/*
-    Generic utilities classes used in the different views
-*/
-
-class Caption{
-    constructor(lines){
-        this.lines = lines;
-        this.remove();
-        this.caption = d3.select("body")
-            .append("div")
-            .attr("id","caption")
-            .attr("class","card")
-            .style("position","absolute")
-            .style("left", `${ROOT_ELEMENT_WIDTH-220}px`)
-            .style("top", `80px`)
-            .style("width", "200px")
-            .append("div")
-            .attr("class","card-body");
-    }
-
-    create(){
-        this.lines.forEach(line => this.createLine(line));
-    }
-
-    createLine(line){
-        this.caption.append("i")
-            .attr("class","fa-solid fa-circle")
-            .style("color",line.color);
-        this.caption.append("span")
-            .text(` ${line.text}`);
-        this.caption.append("br");
-    }
-
-    remove(){
-        d3.select("#caption").remove();
-    }
 
 }
 
-class Tooltip{
+/*
+    Tooltip et légendes
+*/
 
-    tooltip;
-
-    constructor(){
-        this.tooltip = d3.select(`#${ROOT_ELEMENT_ID}`)
+/**
+ * Crée le tooltip qui suit la souris
+ * @returns tooltip
+ */
+function createTooltip(){
+    const tooltip = d3.select(`#${ROOT_ELEMENT_ID}`)
             .append("div")
-            .style("opacity", 0)
+            .style("opacity","0")
             .attr("class", "card tooltip")
             .style("padding", "10px")
             .style("position", "absolute");
-    }
-
-    show(){
-        this.tooltip.style("opacity", 1);
-    }
-
-    hide(){
-        this.tooltip.style("opacity", 0);
-    }
-
-    setPosition(x, y){
-        this.tooltip
-            .style("left", `${x}px`)
-            .style("top", `${y}px`);
-    }
-
-    setContent(htmlContent){
-        this.tooltip.html(htmlContent);
-    }
-
-    removeAll(){
-        this.tooltip.remove();
-    }
-}
-
-/*
-    Generic utilities object used in the different views
-*/
-
-const dataManager = {
-    API: BACKEND_URL+"/",
-
-    loadData: (endpoint) => {
-        return fetch(dataManager.API+endpoint)
-            .then(response => response.json())
-            .then(data => data)
-            .catch(_ => window.open("error.html", "_self"));
-    },
-
-    loadDomains: () => {
-        return dataManager.loadData("domains");
-    },
-
-    loadCantons: () => {
-        return dataManager.loadData("cantons");
-    },
     
-    loadFormationsByDomain: (domainId) => {
-        return dataManager.loadData(`domains/${domainId}/formations`);
-    },
-
-    loadFormationsByCanton: (cantonId) => {
-        return dataManager.loadData(`cantons/${cantonId}/formations`);
-    }
+    return tooltip;
 }
 
-const loader = {
-    deactivate: function(){
-        document.getElementById("loader").style.display = "none";
-        document.getElementById("dataviz").style.display = "block";
-    },
-
-    activate: function(){
-        document.getElementById("loader").style.display = "block";
-        document.getElementById("dataviz").style.display = "none";
-    }
-}
-
-/*
-    Base map renderer for MapView
-*/
-
-class BaseMapRenderer{
-
-    #svgMap;
-    #svg;
-    #path;
-
-    constructor(svgMap){
-        this.#svgMap = svgMap;
-    }
-
-    createRootSVG(){
-        d3.selectAll(`#${ROOT_ELEMENT_ID} svg`).remove();
-        d3.select(`#${ROOT_ELEMENT_ID}`)
-            .append("div")
-            .style("display","flex")
-            .style("justify-content","center")
-            .style("align-items","flex-start")
-            .html(`<svg
-                id="map" 
-                xmlns:mapsvg="http://mapsvg.com"
-                xmlns:dc="http://purl.org/dc/elements/1.1/"
-                xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                xmlns:svg="http://www.w3.org/2000/svg"
-                xmlns="http://www.w3.org/2000/svg"
-                mapsvg:geoViewBox="5.956532 47.808048 10.492377 45.817216"
-                width="1224.3984"
-                height="783.07391"
-                style="display: block;margin:auto;">`);
-        this.#svg = d3.select(`#map`).style("margin","auto");
-    }
-
-    initMap(){
-        this.#svg.html(this.#svgMap); 
-        this.#path = this.#svg.selectAll("path")
-            .attr("fill", CANTONS_EMPTY_COLOR)
-            .attr("stroke", "black");
-        this.scaleMap();
-    }
-
-    createMap(data, formattingFunctions, tooltip){
-        data.forEach(element => {
-            d3.select(`#${formattingFunctions.getId(element)}`)
-                .style("cursor", "pointer")
-                .attr("fill", CANTONS_COLOR)
-                .on("mouseover", () => {
-                    tooltip.show();
-                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
-                    const svgColor = d3.hsl(svgElement.style("fill"));  
-                    svgColor.opacity = 0.5;
-                    svgElement.style("fill", svgColor);
-
-                })
-                .on("mousemove", () => {
-                    tooltip.setPosition(d3.event.pageX + 20, d3.event.pageY - 75);
-                    tooltip.setContent(element);
-                })
-                .on("mouseleave", () => {
-                    tooltip.hide();
-                    const svgElement = d3.select(`#${formattingFunctions.getId(element)}`)
-                    const svgColor = d3.hsl(svgElement.style("fill"));
-                    svgColor.opacity = 1;
-                    svgElement.style("fill", svgColor);
-                })
-                .on("click", () => formattingFunctions.onClick(element));
-            });
-    }
-
-    removeAll(){
-        this.#svg.remove();
-    }
-
-    scaleMap(){
-        const mapDimensions = document.getElementById("map").getBoundingClientRect();
-        const scaleFactorX = ROOT_ELEMENT_WIDTH / mapDimensions.width;
-        const scaleFactorY = ROOT_ELEMENT_HEIGHT / mapDimensions.height;
-        const moveTranslateX = (ROOT_ELEMENT_WIDTH - mapDimensions.width) / 16;
-        const moveTranslateY = (ROOT_ELEMENT_HEIGHT - mapDimensions.height) / 2;
-        d3.select("#map").attr("transform", `translate(${-moveTranslateX},${moveTranslateY}) scale(${Math.min(scaleFactorX, scaleFactorY)-0.1})`);
-    }
-}
-
-/*
-    View for maps
-*/
-
-class MapView{
+/**
+ * Crée la légende (couleur et texte)
+ * @param {{color: string, text: string}[]} lines 
+ */
+function createCaption(lines){
+    const caption = d3.select("body")
+        .append("div")
+        .attr("id","caption")
+        .attr("class","card")
+        .style("position","absolute")
+        .style("right", `20px`)
+        .style("top", `80px`)
+        .style("width", "300px")
+        .append("div")
+        .attr("class","card-body");
     
-    #cantons;
-    #caption;
-    #mapRenderer;
-
-    constructor(cantons, caption, mapRenderer){
-        this.#cantons = cantons;
-        this.#caption = caption;
-        this.#mapRenderer = mapRenderer;
-    }
-
-    display(){
-        this.#caption.create();
-        this.#mapRenderer.render(this.#cantons);
-    }
-
-    remove(){
-        this.#mapRenderer.removeAll();
-    }
-
-    static renderCantonsView(){
-        loader.activate();
-        const cantons = dataManager.loadCantons();
-        cantons.then((cantons) =>{
-            loader.deactivate();
-            const view = new MapView(
-                cantons,
-                new Caption([
-                    {text: "Cantons avec des formations renseignées", color: CANTONS_COLOR},
-                    {text: "Cantons sans formations renseignées", color: CANTONS_EMPTY_COLOR}
-                ]),
-                new MapRenderer()
-            );
-            view.display();
-        });
-    }
+    lines.forEach((line) => {
+        caption.append("i")
+            .attr("class","fa-solid fa-circle")
+            .style("color",line.color);
+        caption.append("span")
+            .text(` ${line.text}`);
+        caption.append("br");
+    })
 }
-
-class MapRenderer{
-
-#baseMapRenderer = new BaseMapRenderer(SWISS_SVG_MAP);
-#tooltip = new MapTooltip();
-#formattingCantons = {
-    getId: (canton) => `${canton.name}`,
-    onClick: (canton) => {
-        this.#baseMapRenderer.removeAll();
-        this.#tooltip.removeAll();
-        loader.activate();
-        
-        const formations = dataManager.loadFormationsByCanton(canton.id);
-        formations.then((formations) => {
-            loader.deactivate();
-            const view = ElementView.renderFormationsView(formations);
-            view.display();
-        });
-    }
-}
-
-render(cantonsData){
-    this.#baseMapRenderer.createRootSVG();
-    this.#baseMapRenderer.initMap();
-    this.#baseMapRenderer.createMap(cantonsData, this.#formattingCantons, this.#tooltip);
-}
-
-removeAll(){
-    this.#baseMapRenderer.removeAll();
-    this.#tooltip.removeAll();
-}
-
-}
-
-class MapTooltip extends Tooltip{
-
-setContent(cantonData){
-    this.tooltip.html(
-        `<div class="card-title font-weight-bold">${cantonData.name}</div>
-        <p class="card-text">
-          Nombre de formations : ${cantonData.count}<br>
-        </p>`);
-    }
-
-}
-
-
-/*
-    Base circle renderer for CollectionView && ElementView
-*/
-
-class BaseCircleRenderer{
-
-    #svg;
-    #groupsOfCirclesAndLabels;
-    #circles;
-    #labels;
-    
-    createRootSVG(){
-        d3.selectAll(`#${ROOT_ELEMENT_ID} svg`).remove();
-        this.#svg = d3.select(`#${ROOT_ELEMENT_ID}`)
-            .append("svg")
-            .attr("width", ROOT_ELEMENT_WIDTH)
-            .attr("height", ROOT_ELEMENT_HEIGHT)
-            .attr("viewBox", `0 0 ${ROOT_ELEMENT_WIDTH} ${ROOT_ELEMENT_HEIGHT}`);
-    }
-
-    initCircles(data){
-        this.#groupsOfCirclesAndLabels = this.#svg
-            .selectAll("g")
-            .data(data)
-            .enter()
-            .append("g");
-    }
-
-    createCircles(formattingFunctions, tooltip){
-        this.#circles = this.#groupsOfCirclesAndLabels.append("circle")
-            .attr("id", d => formattingFunctions.getId(d))
-            .attr("r", d => formattingFunctions.getCircleRadius(d))
-            .attr("fill", d => formattingFunctions.getCircleColor(d))
-            .attr("stroke", "black")
-            .attr("stroke-width", "1")
-            .attr("cx", ROOT_ELEMENT_CENTER_X)
-            .attr("cy", ROOT_ELEMENT_CENTER_Y)
-            .style("cursor", "pointer")
-            .on("mouseover", (d) => {
-                tooltip.show();
-                d3.select(`#${formattingFunctions.getId(d)}`).attr("stroke-width", "3");    
-            })
-            .on("mousemove", (d) => {
-                tooltip.setPosition(d3.event.pageX + 20, d3.event.pageY - 75);
-                tooltip.setContent(d);
-            })
-            .on("mouseleave", (d) => {
-                tooltip.hide();
-                d3.select(`#${formattingFunctions.getId(d)}`).attr("stroke-width", "1");
-            })
-            .on("click", d => formattingFunctions.onClick(d));
-        
-        
-    }
-
-    createLabels(formattingFunctions, tooltip){
-        this.#labels = this.#groupsOfCirclesAndLabels.append("text")
-                .attr("dx", ROOT_ELEMENT_CENTER_X)
-                .attr("dy", ROOT_ELEMENT_CENTER_Y)
-                .style("font-family","monospace")
-                .text(d => formattingFunctions.getReducedName(d))
-                .style("cursor", "pointer")
-                .on("mouseover", (d) => {
-                    tooltip.show();
-                    d3.select(`#${formattingFunctions.getId(d)}`).attr("stroke-width", "3");    
-                })
-                .on("mousemove", (d) => {
-                    tooltip.setPosition(d3.event.pageX + 20, d3.event.pageY - 75);
-                    tooltip.setContent(d);
-                })
-                .on("mouseleave", (d) => {
-                    tooltip.hide();
-                    d3.select(`#${formattingFunctions.getId(d)}`).attr("stroke-width", "1");
-                })
-                .on("click", d => formattingFunctions.onClick(d));
-    }
-
-    placeCirclesAndLabels(formattingFunctions, data){
-        const simulation = d3.forceSimulation()
-            .force("center", d3.forceCenter().x(ROOT_ELEMENT_CENTER_X).y(ROOT_ELEMENT_CENTER_Y))
-            .force("charge", d3.forceManyBody().strength(.1))
-            .force("collide", d3.forceCollide().strength(.2).radius(function(d){ return (formattingFunctions.getCircleRadius(d)+20) }).iterations(1)) // Force that avoids circle overlapping
-        
-        const circlesCopy = this.#circles;
-        const labelsCopy = this.#labels;
-
-        simulation
-            .nodes(data)
-            .on("tick", function(d){
-                circlesCopy
-                    .attr("cx", function(d){ return d.x; })
-                    .attr("cy", function(d){ return d.y; });
-                labelsCopy
-                    .attr("dx", function(d){ return d.x - formattingFunctions.getReducedName(d).length*4.45; })
-                    .attr("dy", function(d){ return d.y + 5; });
-            }
-        );  
-    }
-
-    removeAll(){
-        this.#svg.remove();
-    }
-}
-
-/*
-    View for collections
-*/
-
-class CollectionView{
-
-    #collections;
-    #caption;
-    #circleRenderer;
-
-    constructor(collections, caption, circleRenderer){
-        this.#collections = collections;
-        this.#caption = caption;
-        this.#circleRenderer = circleRenderer;
-    }
-
-    display(){
-        this.#caption.create();
-        this.#circleRenderer.render(this.#collections);
-    }
-
-    remove(){
-        this.#circleRenderer.removeAll();
-    }
-
-    static renderDomainsView(){
-        loader.activate();
-        const domains = dataManager.loadDomains();
-        domains.then((domains) =>{
-            loader.deactivate();
-            const view = new CollectionView(
-                domains,
-                new Caption([{text: "Domaines", color: DOMAINS_COLOR}]),
-                new CollectionCircleRenderer()
-            );
-            view.display();
-        });
-    }
-}
-
-class CollectionCircleRenderer{
-
-    #baseCircleRenderer = new BaseCircleRenderer();
-    #tooltip = new CollectionTooltip();
-    #formattingCircle = {
-        getId: (collection) => `collection-${collection.id}`,
-        getCircleRadius: (collection) => collection.count*4+10,
-        getCircleColor: (_) => DOMAINS_COLOR,
-        getReducedName: (collection) =>  collection.name.substr(0, Math.min(collection.count, collection.name.length)),
-        onClick: (collection) => {
-            this.#baseCircleRenderer.removeAll();
-            this.#tooltip.removeAll();
-            loader.activate();
-            
-            const formations = dataManager.loadFormationsByDomain(collection.id);
-            formations.then((formations) => {
-                loader.deactivate();
-                const view = ElementView.renderFormationsView(formations);
-                view.display();
-            });
-        }
-    }
-
-    render(collectionsData){
-        this.#baseCircleRenderer.createRootSVG();
-        this.#baseCircleRenderer.initCircles(collectionsData);
-        this.#baseCircleRenderer.createCircles(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.createLabels(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, collectionsData);
-    }
-
-    removeAll(){
-        this.#baseCircleRenderer.removeAll();
-        this.#tooltip.removeAll();
-    }
-
-}
-
-class CollectionTooltip extends Tooltip{
-
-    setContent(collectionData){
-        this.tooltip.html(
-            `<div class="card-title font-weight-bold">${collectionData.name}</div>
-            <p class="card-text">Nombre de formations : ${collectionData.count}</p>`
-        );
-    }
-
-}
-
-/*
-    View for elements
-*/
-
-class ElementView{
-    
-        #elements;
-        #caption;
-        #circleRenderer;
-    
-        constructor(elements, caption, circleRenderer){
-            this.#elements = elements;
-            this.#caption = caption;
-            this.#circleRenderer = circleRenderer;
-        }
-    
-        display(){
-            this.#caption.create();
-            this.#circleRenderer.render(this.#elements);
-        }
-    
-        static renderFormationsView(formations){
-            return new ElementView(
-                formations,
-                new Caption([
-                    {text: "Bachelors", color: BACHELOR_COLOR},
-                    {text: "Masters", color: MASTER_COLOR}
-                ]),
-                new ElementCircleRenderer()
-            );
-        }
-}
-
-class ElementCircleRenderer{
-
-    #baseCircleRenderer = new BaseCircleRenderer();
-    #tooltip = new ElementTooltip();
-    #formattingCircle = {
-        getId: (element) => `element-${element.link.split('=').pop()}`,
-        getCircleRadius: (_) => 30,
-        getCircleColor: (element) => element.degree === "Master" ? MASTER_COLOR : BACHELOR_COLOR,
-        getReducedName: (element) =>  element.title.substr(0, Math.min(5, element.title.length)),
-        onClick: (element) => {
-            window.open(`https://${element.link}`, '_blank');
-        }
-    }
-
-    render(elementsData){
-        this.#baseCircleRenderer.createRootSVG();
-        this.#baseCircleRenderer.initCircles(elementsData);
-        this.#baseCircleRenderer.createCircles(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.createLabels(this.#formattingCircle, this.#tooltip);
-        this.#baseCircleRenderer.placeCirclesAndLabels(this.#formattingCircle, elementsData);
-    }
-
-}
-
-class ElementTooltip extends Tooltip{
-    
-    setContent(elementData){
-        this.tooltip.html(
-            `<div class="card-title font-weight-bold">${elementData.title}</div>
-            <p class="card-text">
-              Degré : ${elementData.degree}<br>
-              Langue d'enseignement : ${elementData.lang}<br>
-              Lieu de formation : ${elementData.canton}<br>
-              Nombre de crédits ECTS (approx.): ${elementData.creditECTS}<br>
-              <small>cliquez sur la formation pour en savoir plus</small>
-            </p>`);
-    }
+/**
+ * Supprime la légende
+ */
+function removeCaption(){
+    d3.select("#caption").remove();
 }
